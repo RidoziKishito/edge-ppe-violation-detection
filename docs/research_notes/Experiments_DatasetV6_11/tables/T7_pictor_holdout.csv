@@ -1,0 +1,9 @@
+group,experiment,map50,helmet_ap50,vest_ap50
+1-main,E0_baseline,0.366,0.573,0.158
+1-main,E1_detectionhead,0.37,0.577,0.163
+2-ablation,A1_sampling,0.388,0.592,0.184
+2-ablation,A2_sampling_crop,0.378,0.572,0.183
+2-ablation,A3_sampling_crop_multiscale,0.37,0.58,0.16
+2-domain,E2_loso,0.37,0.535,0.206
+3-data,D1_learning_curve,0.355,0.543,0.166
+3-data,D2_no_teacher,0.37,0.57,0.169

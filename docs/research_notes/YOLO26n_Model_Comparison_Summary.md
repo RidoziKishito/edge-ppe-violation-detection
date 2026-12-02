@@ -47,6 +47,6 @@ All three experiments detect the same four PPE labels: `helmet`, `no-helmet`, `v
 
 ## Related notebooks
 
-- [Original](../../notebooks/PPE_Baseline_YOLO26n.ipynb)
-- [DetectionHead](../../notebooks/PPE_YOLO26n_DetectionHead.ipynb)
-- [Domain Generalization](../../notebooks/PPE_YOLO26n_DetectionHead_E2_Domain_Generalization.ipynb)
+- [Original](../../notebooks/old/PPE_Baseline_YOLO26n_DatasetV2.ipynb)
+- [DetectionHead](../../notebooks/old/PPE_YOLO26n_DetectionHead_DatasetV2.ipynb)
+- [Domain Generalization](../../notebooks/old/PPE_YOLO26n_DetectionHead_E2_Domain_Generalization_DatasetV2.ipynb)
