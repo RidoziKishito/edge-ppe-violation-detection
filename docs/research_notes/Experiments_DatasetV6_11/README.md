@@ -11,6 +11,7 @@ Nguồn: notebook `notebooks/01`–`08` chạy trên Kaggle (T4 ×2), `09` (edge
 |---|---|---|---|---|---|---|---|
 | E0 Baseline YOLO26n | **0.485 ± 0.004** | 0.801 ± 0.002 | 0.891 | 0.517 ± 0.002 | 0.936 | 0.860 | 0.189 ± 0.003 |
 | E1 DetectionHead (P2) | 0.477 ± 0.002 | **0.809 ± 0.005** | 0.888 | **0.542 ± 0.011** | 0.946 | 0.859 | 0.194 ± 0.014 |
+| **E0 + A1 sampling (notebook 11)** | **0.490 ± 0.004** | 0.807 ± 0.004 | **0.904** | 0.538 ± 0.007 | 0.937 | 0.847 | **0.200 ± 0.007** |
 
 P2 không cải thiện mAP50-95 và AP vật thể nhỏ một cách có ý nghĩa (chênh nằm trong độ lệch giữa seed); chỉ `no_helmet` AP50 tăng ~2,5 điểm.
 
@@ -44,6 +45,9 @@ Bỏ 354 ảnh nhãn teacher: test mAP50-95 0.490 → 0.467 (Mendeley 0.539 → 
 
 ## T7 — Holdout ngoài miền Pictor
 Mọi model chỉ đạt mAP50 ~0.36–0.39 (vest AP50 ~0.16–0.21): khả năng tổng quát sang camera khác còn yếu — cần nêu là hạn chế.
+
+## Notebook 11 — Baseline + A1 sampling (3 seed)
+So với E0: no_helmet AP50 +2,1 (0.517 → 0.538, vượt độ lệch giữa seed), helmet AP50 +1,3, AP_small test +1,1, mAP50-95 +0,5; no_vest AP50 −1,3. GSNVB no_helmet AP50 0.410 → 0.485. Ngang P2 ở no_helmet nhưng mAP50-95 cao hơn và giữ nguyên tốc độ của baseline (8.7 ms ONNX FP16 GPU, 27 ms CPU). Pictor mAP50 0.355 (E0 0.366). → **Mô hình đề xuất cho edge: YOLO26n baseline + A1 sampling.**
 
 ## Kết luận và việc nên làm tiếp
 1. Không có bằng chứng P2 tốt hơn baseline về độ chính xác tổng thể, trong khi chậm hơn 40–77% → với mục tiêu edge, **baseline YOLO26n là lựa chọn hợp lý hơn**; P2 chỉ có lợi nhỏ ở `no_helmet`.
