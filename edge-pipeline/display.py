@@ -126,9 +126,12 @@ def draw_worker_card(frame, state, alert_level):
     card_x2 = card_x1 + card_width
     card_y2 = card_y1 + card_height
 
-    overlay = frame.copy()
-    cv2.rectangle(overlay, (card_x1, card_y1), (card_x2, card_y2), (245, 245, 241), -1)
-    cv2.addWeighted(overlay, 0.84, frame, 0.16, 0, frame)
+    rx1, ry1 = max(0, card_x1), max(0, card_y1)
+    rx2, ry2 = min(frame_width, card_x2), min(frame_height, card_y2)
+    if rx2 > rx1 and ry2 > ry1:
+        roi = frame[ry1:ry2, rx1:rx2]
+        fill = np.full_like(roi, (245, 245, 241))
+        cv2.addWeighted(fill, 0.84, roi, 0.16, 0, roi)
     cv2.rectangle(frame, (card_x1, card_y1), (card_x2, card_y2), color, 1)
     cv2.line(frame, (card_x1, card_y1 + row_height + 3), (card_x2, card_y1 + row_height + 3), color, 1)
 
@@ -163,15 +166,15 @@ def draw_debug_detections(frame, person_detections, ppe_detections):
                 label, cv2.FONT_HERSHEY_SIMPLEX, 0.48, 1
             )
             label_y1 = max(0, y1 - text_height - 12)
-            label_overlay = frame.copy()
-            cv2.rectangle(
-                label_overlay,
-                (x1, label_y1),
-                (min(frame.shape[1] - 1, x1 + text_width + 10), y1),
-                (232, 232, 224),
-                -1,
-            )
-            cv2.addWeighted(label_overlay, 0.66, frame, 0.34, 0, frame)
+            fh, fw = frame.shape[:2]
+            rx1 = max(0, min(fw, x1))
+            ry1 = max(0, min(fh, label_y1))
+            rx2 = max(0, min(fw, x1 + text_width + 10))
+            ry2 = max(0, min(fh, y1))
+            if rx2 > rx1 and ry2 > ry1:
+                roi = frame[ry1:ry2, rx1:rx2]
+                fill = np.full_like(roi, (232, 232, 224))
+                cv2.addWeighted(fill, 0.66, roi, 0.34, 0, roi)
             cv2.putText(
                 frame,
                 label,

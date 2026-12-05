@@ -1,0 +1,5 @@
+run,map50_test_all,map50_valid_all,map50_95_test_all,map50_95_valid_all,no_helmet_ap50_test_all,no_helmet_ap50_valid_all,ap_small_test,ap_small_valid
+E1_detectionhead_seed42,0.808,,0.474,,0.535,,0.179,0.154
+A1_sampling_seed42,0.816,0.818,0.48,0.492,0.574,0.589,0.207,0.168
+A2_sampling_crop_seed42,0.822,0.812,0.48,0.486,0.572,0.563,0.207,0.158
+A3_sampling_crop_multiscale_seed42,0.815,0.804,0.482,0.486,0.553,0.541,0.209,0.179

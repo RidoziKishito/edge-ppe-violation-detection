@@ -80,10 +80,23 @@ class WorkerEventEngine:
         required_frames=5,
         cooldown_seconds=5.0,
         activation_unknown_grace=1,
+        zone_confirm_frames=None,
+        escalation_cooldown_seconds=None,
     ):
         self.required_frames = max(1, int(required_frames))
         self.cooldown_seconds = max(0.0, float(cooldown_seconds))
         self.activation_unknown_grace = max(0, int(activation_unknown_grace))
+        if zone_confirm_frames is None:
+            self.zone_confirm_frames = (
+                1 if self.required_frames <= 1 else min(3, self.required_frames)
+            )
+        else:
+            self.zone_confirm_frames = max(1, int(zone_confirm_frames))
+        self.escalation_cooldown_seconds = (
+            self.cooldown_seconds
+            if escalation_cooldown_seconds is None
+            else max(0.0, float(escalation_cooldown_seconds))
+        )
         self.events = {}
 
     @staticmethod
@@ -123,6 +136,57 @@ class WorkerEventEngine:
             record["reason_code"] = reason_code
         return record
 
+    def _handle_active_signature_change(
+        self,
+        state,
+        observation,
+        timestamp_seconds,
+        non_escalation_reason=None,
+    ):
+        """Debounce zone transitions and rate-limit repeated zone escalations."""
+        signature = self._signature(observation)
+        if signature == state["last_signature"]:
+            state["pending_signature"] = None
+            state["pending_signature_count"] = 0
+            return None
+
+        if signature == state["pending_signature"]:
+            state["pending_signature_count"] += 1
+        else:
+            state["pending_signature"] = signature
+            state["pending_signature_count"] = 1
+
+        if state["pending_signature_count"] < self.zone_confirm_frames:
+            return None
+
+        state["pending_signature"] = None
+        state["pending_signature_count"] = 0
+        previous_level = state["last_signature"][0]
+        is_escalation = (
+            ALERT_SEVERITY.get(observation["alert_level"], 0)
+            > ALERT_SEVERITY.get(previous_level, 0)
+        )
+
+        if is_escalation:
+            last_escalation = state["last_escalation_at"]
+            if (
+                last_escalation is not None
+                and timestamp_seconds - last_escalation
+                < self.escalation_cooldown_seconds
+            ):
+                return None
+            state["last_escalation_at"] = timestamp_seconds
+
+        state["last_signature"] = signature
+        update = self._emit(
+            state,
+            "UPDATE",
+            observation,
+            "ZONE_ESCALATION" if is_escalation else non_escalation_reason,
+        )
+        update["capture_snapshot"] = is_escalation
+        return update
+
     def process(
         self,
         observations,
@@ -154,6 +218,9 @@ class WorkerEventEngine:
                     "event_id": None,
                     "last_signature": None,
                     "last_observation": None,
+                    "pending_signature": None,
+                    "pending_signature_count": 0,
+                    "last_escalation_at": None,
                     "cooldown_until": 0.0,
                 },
             )
@@ -164,21 +231,11 @@ class WorkerEventEngine:
                 state["last_observation"] = current
                 signature = self._signature(current)
                 if state["active"]:
-                    if signature != state["last_signature"]:
-                        previous_level = state["last_signature"][0]
-                        is_escalation = (
-                            ALERT_SEVERITY.get(current["alert_level"], 0)
-                            > ALERT_SEVERITY.get(previous_level, 0)
-                        )
-                        update = self._emit(
-                            state,
-                            "UPDATE",
-                            current,
-                            "ZONE_ESCALATION" if is_escalation else None,
-                        )
-                        update["capture_snapshot"] = is_escalation
+                    update = self._handle_active_signature_change(
+                        state, current, timestamp_seconds
+                    )
+                    if update is not None:
                         emitted.append(update)
-                        state["last_signature"] = signature
                     continue
 
                 if timestamp_seconds < state["cooldown_until"]:
@@ -189,7 +246,14 @@ class WorkerEventEngine:
                 if state["candidate_count"] >= self.required_frames:
                     state["active"] = True
                     state["candidate_count"] = 0
+                    state["pending_signature"] = None
+                    state["pending_signature_count"] = 0
                     state["last_signature"] = signature
+                    state["last_escalation_at"] = (
+                        timestamp_seconds
+                        if current["alert_level"] == "CRITICAL"
+                        else None
+                    )
                     emitted.append(self._emit(state, "START", current))
                 continue
 
@@ -245,22 +309,14 @@ class WorkerEventEngine:
                                 active_zones=context.get("active_zones", last.get("active_zones", [])),
                                 alert_level=context.get("violation_alert_level", last["alert_level"]),
                             )
-                            signature = self._signature(refreshed)
-                            if signature != state["last_signature"]:
-                                previous_level = state["last_signature"][0]
-                                is_escalation = (
-                                    ALERT_SEVERITY.get(refreshed["alert_level"], 0)
-                                    > ALERT_SEVERITY.get(previous_level, 0)
-                                )
-                                update = self._emit(
-                                    state,
-                                    "UPDATE",
-                                    refreshed,
-                                    "ZONE_ESCALATION" if is_escalation else "ZONE_CHANGED",
-                                )
-                                update["capture_snapshot"] = is_escalation
+                            update = self._handle_active_signature_change(
+                                state,
+                                refreshed,
+                                timestamp_seconds,
+                                non_escalation_reason="ZONE_CHANGED",
+                            )
+                            if update is not None:
                                 emitted.append(update)
-                                state["last_signature"] = signature
                             state["last_observation"] = refreshed
                         # A confirmed violation is retained while current PPE
                         # evidence is uncertain. Zone transitions still apply.
@@ -287,6 +343,9 @@ class WorkerEventEngine:
             state["active"] = False
             state["clear_count"] = 0
             state["last_signature"] = None
+            state["pending_signature"] = None
+            state["pending_signature_count"] = 0
+            state["last_escalation_at"] = None
             state["cooldown_until"] = timestamp_seconds + self.cooldown_seconds
 
         return emitted
