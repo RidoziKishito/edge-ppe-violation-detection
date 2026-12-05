@@ -1,0 +1,7 @@
+experiment,run,split,ap_small,ap_medium,ap_large
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed42,valid,0.1501041054725647,0.4341234564781189,0.6669719219207764
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed42,test,0.20737259089946747,0.42713284492492676,0.6398910880088806
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed0,valid,0.16291280090808868,0.422808438539505,0.6611501574516296
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed0,test,0.1995125263929367,0.42656782269477844,0.6291011571884155
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed1,valid,0.15109692513942719,0.4203106462955475,0.6627067923545837
+E0_A1_baseline_sampling,E0_A1_baseline_sampling_seed1,test,0.19421081244945526,0.4280327558517456,0.6404130458831787

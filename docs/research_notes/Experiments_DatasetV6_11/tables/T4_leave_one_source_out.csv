@@ -1,0 +1,7 @@
+held_out,model,map50_95,map50,helmet_ap50,no_helmet_ap50,vest_ap50,no_vest_ap50
+css,E0_baseline_seed42 (seen),0.308,0.604,0.728,0.241,0.663,0.782
+css,E1_detectionhead_seed42 (seen),0.298,0.605,0.752,0.174,0.706,0.789
+css,E2 P2 without this source (unseen),0.29,0.611,0.754,0.231,0.715,0.742
+v4_ultralytics,E0_baseline_seed42 (seen),0.598,0.841,0.889,0.694,0.959,0.823
+v4_ultralytics,E1_detectionhead_seed42 (seen),0.586,0.843,0.897,0.675,0.97,0.831
+v4_ultralytics,E2 P2 without this source (unseen),0.374,0.696,0.813,0.428,0.877,0.664
