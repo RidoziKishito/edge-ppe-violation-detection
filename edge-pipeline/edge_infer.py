@@ -185,11 +185,81 @@ def render_debug_view(frame, zones_config, persons, ppe_detections):
     return frame
 
 
-def encode_live_frame(frame):
+def _compute_render_size(width, height, max_width=1280):
+    """Cap output/preview dimensions while keeping even pixel sizes for video codecs."""
+    if not max_width or max_width <= 0 or width <= max_width:
+        return width, height
+    scale = max_width / float(width)
+    target_w = max(2, int(round(width * scale)) // 2 * 2)
+    target_h = max(2, int(round(height * scale)) // 2 * 2)
+    return target_w, target_h
+
+
+def _scale_box(box, sx, sy):
+    return [
+        round(box[0] * sx),
+        round(box[1] * sy),
+        round(box[2] * sx),
+        round(box[3] * sy),
+    ]
+
+
+def _scale_zones(zones_config, sx, sy):
+    if sx == 1.0 and sy == 1.0:
+        return zones_config
+    scaled_zones = []
+    for zone in zones_config.get("zones", []):
+        scaled_zones.append(
+            {
+                **zone,
+                "polygon": [
+                    [round(pt[0] * sx), round(pt[1] * sy)]
+                    for pt in zone.get("polygon", [])
+                ],
+            }
+        )
+    return {**zones_config, "zones": scaled_zones}
+
+
+def _scale_worker_states(states, sx, sy):
+    if sx == 1.0 and sy == 1.0:
+        return states
+    scaled = []
+    for state in states:
+        person = state["person"]
+        fx, fy = person["foot_point"]
+        scaled.append(
+            {
+                **state,
+                "person": {
+                    **person,
+                    "box": _scale_box(person["box"], sx, sy),
+                    "foot_point": [round(fx * sx), round(fy * sy)],
+                },
+            }
+        )
+    return scaled
+
+
+def _scale_detections(detections, sx, sy):
+    if sx == 1.0 and sy == 1.0:
+        return detections
+    return [{**det, "box": _scale_box(det["box"], sx, sy)} for det in detections]
+
+
+def encode_live_frame(frame, max_width=1280, quality=78):
+    preview = frame
+    if max_width and max_width > 0 and frame.shape[1] > max_width:
+        target_w, target_h = _compute_render_size(
+            frame.shape[1], frame.shape[0], max_width=max_width
+        )
+        preview = cv2.resize(
+            frame, (target_w, target_h), interpolation=cv2.INTER_AREA
+        )
     ok, encoded = cv2.imencode(
         ".jpg",
-        frame,
-        [cv2.IMWRITE_JPEG_QUALITY, 82],
+        preview,
+        [cv2.IMWRITE_JPEG_QUALITY, quality],
     )
     if not ok:
         return None
@@ -256,6 +326,8 @@ def run_pipeline(
     person_conf_thres=0.2,
     debug_output_path=None,
     debug_live_frame_path=None,
+    render_max_width=1280,
+    enable_debug_video=True,
 ):
     del classes_path  # Kept for CLI compatibility.
     progress_path = Path(log_dir) / "progress.json"
@@ -310,24 +382,31 @@ def run_pipeline(
     report(total_frames=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), source_fps=fps)
     validate_zone_profile(zones_config, width, height)
 
+    render_w, render_h = _compute_render_size(width, height, render_max_width)
+    scale_x = render_w / float(width)
+    scale_y = render_h / float(height)
+    render_zones_config = _scale_zones(zones_config, scale_x, scale_y)
+
     out_path = output_path or str(Path(str(source)).with_suffix("")) + "_output.mp4"
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     writer = cv2.VideoWriter(
         out_path,
         cv2.VideoWriter_fourcc(*"mp4v"),
         fps,
-        (width, height),
+        (render_w, render_h),
     )
     debug_out_path = debug_output_path or str(
         Path(out_path).with_name(f"{Path(out_path).stem}_debug{Path(out_path).suffix}")
     )
-    Path(debug_out_path).parent.mkdir(parents=True, exist_ok=True)
-    debug_writer = cv2.VideoWriter(
-        debug_out_path,
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
-        (width, height),
-    )
+    debug_writer = None
+    if enable_debug_video:
+        Path(debug_out_path).parent.mkdir(parents=True, exist_ok=True)
+        debug_writer = cv2.VideoWriter(
+            debug_out_path,
+            cv2.VideoWriter_fourcc(*"mp4v"),
+            fps,
+            (render_w, render_h),
+        )
 
     window_name = "Trinity Edge - Safety Pipeline"
     if not headless:
@@ -348,7 +427,13 @@ def run_pipeline(
         required_frames=smooth_frames,
         cooldown_seconds=alert_cooldown,
     )
-    tracker = PersonTracker()
+    track_high_thresh = max(float(DEFAULT_TRACK_LOW_THRESH), float(person_conf_thres))
+    track_low_thresh = min(float(DEFAULT_TRACK_LOW_THRESH), float(person_conf_thres))
+    tracker = PersonTracker(
+        track_high_thresh=track_high_thresh,
+        track_low_thresh=track_low_thresh,
+        new_track_thresh=track_high_thresh,
+    )
     cached_worker_states = []
     cached_unassigned_evidence = []
     cached_person_detections = []
@@ -390,6 +475,7 @@ def run_pipeline(
                 print(f"Zones config changed. Reloading from {zones_path}...")
                 zones_config = load_zones(zones_path)
                 validate_zone_profile(zones_config, width, height)
+                render_zones_config = _scale_zones(zones_config, scale_x, scale_y)
                 last_zones_mtime = current_mtime
 
         inference_frame = should_run_inference(frame_id, inference_interval)
@@ -398,7 +484,11 @@ def run_pipeline(
                 report(stage="warming", message="Preparing inference backend and first detection. Please wait…")
             if person_model_path:
                 persons = infer_person_detections(
-                    person_model, frame, person_conf_thres, iou_thres
+                    person_model,
+                    frame,
+                    person_conf_thres,
+                    iou_thres,
+                    track_low_thresh=track_low_thresh,
                 )
                 other_detections = infer_ppe_detections(
                     ppe_model, frame, conf_thres, iou_thres
@@ -429,19 +519,41 @@ def run_pipeline(
                 started_processing = time.monotonic()
                 print("First detection complete. Publishing live frames.", flush=True)
 
-        worker_frame = render_worker_view(
-            frame.copy(), zones_config, cached_worker_states
+        video_time_seconds = (frame_id - 1) / fps
+        will_publish_preview = (
+            (live_frame_path or frame_push_url or debug_live_frame_path)
+            and should_publish_live_frame(
+                video_time_seconds,
+                last_live_frame_at,
+                live_preview_fps,
+            )
         )
-        debug_frame = render_debug_view(
-            frame.copy(),
-            zones_config,
-            cached_person_detections,
-            cached_ppe_detections,
+        base_render_frame = (
+            frame
+            if (render_w == width and render_h == height)
+            else cv2.resize(frame, (render_w, render_h), interpolation=cv2.INTER_LINEAR)
+        )
+        worker_frame = render_worker_view(
+            base_render_frame.copy(),
+            render_zones_config,
+            _scale_worker_states(cached_worker_states, scale_x, scale_y),
+        )
+        need_debug = enable_debug_video or (
+            bool(debug_live_frame_path) and will_publish_preview
+        )
+        debug_frame = (
+            render_debug_view(
+                base_render_frame.copy(),
+                render_zones_config,
+                _scale_detections(cached_person_detections, scale_x, scale_y),
+                _scale_detections(cached_ppe_detections, scale_x, scale_y),
+            )
+            if need_debug
+            else None
         )
         observations = worker_state.worker_observations(cached_worker_states)
 
         if inference_frame:
-            video_time_seconds = (frame_id - 1) / fps
             valid_logs = event_engine.process(
                 observations,
                 video_time_seconds,
@@ -469,6 +581,10 @@ def run_pipeline(
                 },
                 frame_id=frame_id,
             )
+            evidence_frame = None
+            if any(log_data.get("capture_snapshot") for log_data in valid_logs):
+                evidence_frame = frame.copy()
+                display.draw_zones(evidence_frame, zones_config)
             for log_data in valid_logs:
                 log_data["frame_width"] = width
                 log_data["frame_height"] = height
@@ -489,18 +605,20 @@ def run_pipeline(
                     }
                     for state in cached_worker_states
                 ]
-                evidence_frame = frame.copy()
-                display.draw_zones(evidence_frame, zones_config)
-                safety_logger.log_event(log_data, frame_img=evidence_frame)
+                safety_logger.log_event(
+                    log_data,
+                    frame_img=evidence_frame if log_data.get("capture_snapshot") else None,
+                )
 
-        video_time_seconds = (frame_id - 1) / fps
-        if (live_frame_path or frame_push_url) and should_publish_live_frame(
-            video_time_seconds,
-            last_live_frame_at,
-            live_preview_fps,
-        ):
-            frame_bytes = encode_live_frame(worker_frame)
-            debug_frame_bytes = encode_live_frame(debug_frame)
+        if will_publish_preview:
+            frame_bytes = encode_live_frame(
+                worker_frame, max_width=render_max_width
+            )
+            debug_frame_bytes = (
+                encode_live_frame(debug_frame, max_width=render_max_width)
+                if debug_frame is not None and debug_live_frame_path
+                else None
+            )
             if frame_bytes is not None:
                 if live_frame_path:
                     write_live_frame(frame_bytes, live_frame_path)
@@ -514,7 +632,8 @@ def run_pipeline(
                 write_live_frame(debug_frame_bytes, debug_live_frame_path)
 
         writer.write(worker_frame)
-        debug_writer.write(debug_frame)
+        if debug_writer is not None and debug_frame is not None:
+            debug_writer.write(debug_frame)
         now = time.monotonic()
         if now - last_report_at >= 0.5:
             report(stage="running", message="Detection running", frame=frame_id,
@@ -537,13 +656,15 @@ def run_pipeline(
         safety_logger.log_event(log_data)
     cap.release()
     writer.release()
-    debug_writer.release()
+    if debug_writer is not None:
+        debug_writer.release()
     report(stage="stopped" if stop_path.exists() else "completed", frame=frame_id,
            message="Stopped" if stop_path.exists() else "Video completed")
     if not headless:
         cv2.destroyAllWindows()
     print(f"Output video saved to: {out_path}")
-    print(f"Debug video saved to: {debug_out_path}")
+    if debug_writer is not None:
+        print(f"Debug video saved to: {debug_out_path}")
     return 0
 
 
@@ -571,6 +692,8 @@ if __name__ == "__main__":
     parser.add_argument("--person-conf", type=float, default=0.2)
     parser.add_argument("--debug-output")
     parser.add_argument("--debug-live-frame")
+    parser.add_argument("--render-max-width", type=int, default=1280)
+    parser.add_argument("--no-debug-video", action="store_true")
     args = parser.parse_args()
 
     raise SystemExit(
@@ -597,5 +720,7 @@ if __name__ == "__main__":
             args.person_conf,
             args.debug_output,
             args.debug_live_frame,
+            args.render_max_width,
+            not args.no_debug_video,
         )
     )

@@ -249,6 +249,12 @@ class VideoWorkflow:
             environment = os.environ.copy()
             environment["YOLO_AUTOINSTALL"] = "false"
             import onnxruntime
+            preload_dlls = getattr(onnxruntime, "preload_dlls", None)
+            if preload_dlls is not None:
+                try:
+                    preload_dlls()
+                except OSError:
+                    pass
             if "CUDAExecutionProvider" not in onnxruntime.get_available_providers():
                 environment["CUDA_VISIBLE_DEVICES"] = "-1"
             try:
@@ -287,7 +293,7 @@ class VideoWorkflow:
                     "-c:v",
                     "libx264",
                     "-preset",
-                    "veryfast",
+                    "ultrafast",
                     "-crf",
                     "23",
                     "-pix_fmt",
