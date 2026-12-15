@@ -28,6 +28,7 @@ prepare_onnx_runtime()
 import display
 import rule_engine
 from logger import EdgeLogger
+from person_reid import IdentityManager, build_embedder
 from person_tracker import DEFAULT_TRACK_LOW_THRESH, PersonTracker
 from pipeline_control import (
     WorkerEventEngine,
@@ -328,6 +329,11 @@ def run_pipeline(
     debug_live_frame_path=None,
     render_max_width=1280,
     enable_debug_video=True,
+    reid_enabled=True,
+    reid_model_path=None,
+    reid_memory_seconds=120.0,
+    reid_thresh=None,
+    reid_spatial=True,
 ):
     del classes_path  # Kept for CLI compatibility.
     progress_path = Path(log_dir) / "progress.json"
@@ -429,10 +435,28 @@ def run_pipeline(
     )
     track_high_thresh = max(float(DEFAULT_TRACK_LOW_THRESH), float(person_conf_thres))
     track_low_thresh = min(float(DEFAULT_TRACK_LOW_THRESH), float(person_conf_thres))
+    identity_manager = None
+    if reid_enabled:
+        embedder = build_embedder(reid_model_path)
+        updates_per_second = fps / max(1, inference_interval)
+        identity_manager = IdentityManager(
+            embedder,
+            match_thresh=reid_thresh,
+            memory_updates=max(1, int(round(reid_memory_seconds * updates_per_second))),
+            spatial_prior=reid_spatial,
+            updates_per_second=updates_per_second,
+        )
+        print(
+            f"Worker ReID enabled: embedder={embedder.name}, "
+            f"threshold={identity_manager.match_thresh}, memory={reid_memory_seconds}s, "
+            f"spatio-temporal prior={'on' if reid_spatial else 'off'}",
+            flush=True,
+        )
     tracker = PersonTracker(
         track_high_thresh=track_high_thresh,
         track_low_thresh=track_low_thresh,
         new_track_thresh=track_high_thresh,
+        identity_manager=identity_manager,
     )
     cached_worker_states = []
     cached_unassigned_evidence = []
@@ -694,6 +718,18 @@ if __name__ == "__main__":
     parser.add_argument("--debug-live-frame")
     parser.add_argument("--render-max-width", type=int, default=1280)
     parser.add_argument("--no-debug-video", action="store_true")
+    parser.add_argument("--no-reid", action="store_true",
+                        help="Disable appearance ReID (plain ByteTrack IDs).")
+    parser.add_argument("--reid-model",
+                        help="Person ReID ONNX model; default models/reid/osnet_x0_25_msmt17.onnx "
+                             "if present, otherwise an HSV-histogram fallback.")
+    parser.add_argument("--reid-memory", type=float, default=120.0,
+                        help="Seconds an out-of-view worker is remembered.")
+    parser.add_argument("--reid-thresh", type=float,
+                        help="Cosine similarity needed to reuse an old worker ID.")
+    parser.add_argument("--no-reid-spatial", action="store_true",
+                        help="Match returning workers by appearance only, without "
+                             "the where/when-they-left prior.")
     args = parser.parse_args()
 
     raise SystemExit(
@@ -722,5 +758,10 @@ if __name__ == "__main__":
             args.debug_live_frame,
             args.render_max_width,
             not args.no_debug_video,
+            reid_enabled=not args.no_reid,
+            reid_model_path=args.reid_model,
+            reid_memory_seconds=args.reid_memory,
+            reid_thresh=args.reid_thresh,
+            reid_spatial=not args.no_reid_spatial,
         )
     )
