@@ -24,6 +24,7 @@ Four-label PPE detector -> center containment -> WorkerState
 - `UNKNOWN` represents missing or conflicting evidence. The current version does not estimate body-part visibility or occlusion.
 - Events are separated by worker and PPE type and emit `START`, `UPDATE` and `END`.
 - Pose, ReID, Hungarian matching, Metric-2D and dynamic risk are outside Task 20.
+  - *Update 15/12/2026:* ReID was added later as a separate step; see [Worker_ReID](../Worker_ReID/README.md).
 
 ## Documents
 

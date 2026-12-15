@@ -6,6 +6,8 @@
 
 Add a lightweight tracking layer after Person detection so the same visible worker can keep an anonymous `track_id` across consecutive frames. The ID is scoped to one video run; it is not a personal identity and does not use face recognition or ReID.
 
+> **Update 15/12/2026:** appearance ReID (no face recognition, run-scoped, in memory only) was added on top of this tracker; see [Worker_ReID](../Worker_ReID/README.md).
+
 ## Completed work
 
 - Added a ByteTrack wrapper that accepts only Person detections and returns active tracks, lost IDs and removed IDs.

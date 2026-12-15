@@ -5,7 +5,7 @@
 ```text
 PPE detector: helmet / no_helmet / vest / no_vest
 Person detector: Person boxes
-Person boxes -> ByteTrack -> track_id
+Person boxes -> ByteTrack -> OSNet ReID -> track_id
 PPE boxes -> center containment -> WorkerState
 WorkerState + foot-point + polygon -> WorkerEvent
 WorkerEvent -> CSV, snapshot, output video and dashboard
@@ -25,7 +25,7 @@ WorkerEvent -> CSV, snapshot, output video and dashboard
 ## Current limitations
 
 - Small helmet and vest boxes remain harder than medium and large objects.
-- ByteTrack cannot preserve an ID when Person detection is absent longer than its buffer.
+- ByteTrack cannot preserve an ID when Person detection is absent longer than its buffer. *(Update 15/12/2026: mitigated by appearance ReID, which can still merge look-alike workers in identical PPE; see [Worker_ReID](../Worker_ReID/README.md).)*
 - PPE detections can flicker, so events require dwell time and cooldown.
 - Overlapping person boxes can make owner assignment ambiguous; the current rule leaves that evidence unassigned.
 - Edge performance still requires batch-1 end-to-end measurement on the target Jetson.

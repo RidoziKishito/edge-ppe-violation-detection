@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Four-label PPE detection | YOLO26n DetectionHead | Implemented, model study in progress | Final checkpoint and full validation |
 | Person detection | Separate lightweight Person detector | Implemented | Representative-video recall |
-| Worker tracking | ByteTrack without ReID | Implemented | ID stability and runtime benchmark |
+| Worker tracking | ByteTrack + OSNet x0.25 ReID (updated 15/12/2026) | Implemented, evaluated on CMOT | Independent re-entry clips and Jetson runtime |
 | PPE ownership | One-to-one center containment | Implemented | Failure review on overlap clips |
 | Worker PPE state | Helmet/vest `WORN`, `NOT_WORN`, `UNKNOWN` | Implemented | Regression tests on selected videos |
 | Zone reasoning | Foot-point inside warning/danger polygon | Implemented | Zone editor and saved-asset regression |
@@ -23,5 +23,5 @@ PPE model + Person model
           -> logger, recap and dashboard
 ```
 
-The release does not depend on pose, ReID, visibility estimation, Metric-2D or dynamic risk.
+The release does not depend on pose, visibility estimation, Metric-2D or dynamic risk. ReID is optional (`--no-reid`) and was added on 15/12/2026; see [Worker_ReID](../Worker_ReID/README.md).
 
