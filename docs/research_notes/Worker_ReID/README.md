@@ -1,6 +1,7 @@
 # Worker ReID dài hạn trên nền ByteTrack (15/12/2026)
 
 > Trạng thái: Implemented. Đã đánh giá trên CMOT, chưa có clip ngoài để kiểm chứng độc lập.
+> Báo cáo findings dạng viết sẵn cho report (tiếng Anh, kèm log và script đầy đủ): [FINDINGS.md](FINDINGS.md), bằng chứng trong [evidence/](evidence/).
 > Code: [person_reid.py](../../../edge-pipeline/person_reid.py), [person_tracker.py](../../../edge-pipeline/person_tracker.py), [export_osnet_onnx.py](../../../edge-pipeline/tools/export_osnet_onnx.py), test: [test_person_reid.py](../../../edge-pipeline/tests/test_person_reid.py).
 
 ## Vì sao thêm

@@ -1,0 +1,38 @@
+{
+ "bytetrack": {
+  "idf1": 0.5083924496992325,
+  "mota": 0.38009284582263925,
+  "num_switches": 399.0,
+  "false_merge_ids": 2,
+  "fragmented_people": 51,
+  "extra_ids_per_person": 112,
+  "reentry_new_id": 8,
+  "reentry_not_detected": 7,
+  "reentry_same_id": 1,
+  "ms_per_frame": 0.48059408204038095
+ },
+ "osnet0.75": {
+  "idf1": 0.5281799769002863,
+  "mota": 0.39178973646933424,
+  "num_switches": 308.0,
+  "false_merge_ids": 6,
+  "fragmented_people": 39,
+  "extra_ids_per_person": 85,
+  "reentry_new_id": 4,
+  "reentry_same_id": 5,
+  "reentry_not_detected": 7,
+  "ms_per_frame": 1.8364323069859687
+ },
+ "osnet0.75+spatial": {
+  "idf1": 0.5376792305953846,
+  "mota": 0.39212633763902327,
+  "num_switches": 297.0,
+  "false_merge_ids": 8,
+  "fragmented_people": 38,
+  "extra_ids_per_person": 77,
+  "reentry_new_id": 5,
+  "reentry_same_id": 4,
+  "reentry_not_detected": 7,
+  "ms_per_frame": 1.8025777262387586
+ }
+}

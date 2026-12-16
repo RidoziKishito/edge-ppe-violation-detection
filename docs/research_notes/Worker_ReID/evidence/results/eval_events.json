@@ -1,0 +1,44 @@
+{
+ "spatial=False thr=0.7": {
+  "newcomer:correct_new": 4,
+  "newcomer:false_merge": 1,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 9,
+  "reentry:no_crop": 7
+ },
+ "spatial=False thr=0.75": {
+  "newcomer:correct_new": 4,
+  "newcomer:false_merge": 1,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 8,
+  "reentry:new_id": 1,
+  "reentry:no_crop": 7
+ },
+ "spatial=False thr=0.8": {
+  "newcomer:correct_new": 5,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 7,
+  "reentry:new_id": 2,
+  "reentry:no_crop": 7
+ },
+ "spatial=True thr=0.7": {
+  "newcomer:correct_new": 4,
+  "newcomer:false_merge": 1,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 9,
+  "reentry:no_crop": 7
+ },
+ "spatial=True thr=0.75": {
+  "newcomer:correct_new": 5,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 9,
+  "reentry:no_crop": 7
+ },
+ "spatial=True thr=0.8": {
+  "newcomer:correct_new": 5,
+  "newcomer:no_crop": 7,
+  "reentry:correct": 8,
+  "reentry:new_id": 1,
+  "reentry:no_crop": 7
+ }
+}
