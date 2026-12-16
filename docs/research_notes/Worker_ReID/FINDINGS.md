@@ -12,7 +12,7 @@ We added a lightweight appearance re-identification (ReID) layer on top of ByteT
 
 (2) The ReID limit comes from the data, not the model size. Four pretrained ReID backbones from 0.2 M to 23.5 M parameters reach the same separation between workers (AUC 0.93). Workers in identical helmets and high-visibility vests look alike to every model.
 
-(3) The person detector is the largest bottleneck. YOLO11n at 640 pixels finds only about 54% of the annotated workers. Running the same nano model at 960 pixels raises IDF1 with ReID from 0.528 to 0.634 for about 1.3 ms more per frame, and YOLO11m at 960 pixels reaches 0.735. ReID helps more as the detector improves, cutting identity switches by 23% with YOLO11n and by 43% with YOLO11m.
+(3) The person detector is the largest bottleneck. YOLO11n at 640 pixels finds only about 54% of the annotated workers. Running the same nano model at 960 pixels raises IDF1 with ReID from 0.528 to 0.634 for 4 ms more per frame on a T4 GPU (12.6 to 16.6 ms), and YOLO11m at 960 pixels reaches 0.735 at 36.8 ms. ReID helps more as the detector improves, cutting identity switches by 23% with YOLO11n and by 43% with YOLO11m.
 
 ## 2. Method
 
@@ -38,7 +38,9 @@ CMOT contains fixed-camera construction videos at 25 fps with person boxes and i
 
 The study has two protocols. The ground-truth box protocol samples every fifth frame and keeps clear crops only, giving 10,991 crops of 99 workers; it measures the appearance model alone. The full-system protocol runs YOLO11n (COCO weights, confidence 0.1) and ByteTrack (high 0.2, low 0.1, new track 0.2, buffer 60) on every frame. It is scored with IDF1, MOTA and identity switches at IoU 0.5.
 
-A re-entry is a labelled worker who is absent for at least 26 frames and then returns. There are 16 such events; YOLO11n misses the worker in 7 of them, so 9 events can be scored. All timings were measured on an RTX 3050 Ti Laptop GPU with a 16-thread CPU, ONNX Runtime 1.26 and PyTorch 2.7.1.
+A re-entry is a labelled worker who is absent for at least 26 frames and then returns. There are 16 such events; YOLO11n misses the worker in 7 of them, so 9 events can be scored.
+
+Timings come from two machines. All person detector latencies were measured on one NVIDIA T4 GPU on Kaggle, running the configurations one after another on the same 3,037 frames (every tenth frame of the 40 videos) with PyTorch 2.11, CUDA 13.0 and Ultralytics 8.4.56. Each timed call includes pre-processing, inference and non-maximum suppression and excludes video decoding. ReID and tracking latencies were measured on a laptop with an RTX 3050 Ti GPU, a 16-thread CPU, ONNX Runtime 1.26 and PyTorch 2.7.1. Tracking accuracy does not depend on the hardware; four detector configurations were scored on the laptop and two on Kaggle.
 
 ## 4. Runtime cost
 
@@ -152,34 +154,49 @@ The differences between the prior settings are one to four cases. Because the ru
 
 The person detector limits tracking more than ReID does. Many CMOT cameras look down from height at small figures, and YOLO11n at the default 640-pixel input finds only 54% of the annotated workers. We varied two factors: the model size (YOLO11 nano, small and medium, all with COCO weights) and the input size (640 and 960 pixels). Every configuration was scored without and with ReID (threshold 0.75, final prior).
 
-| Detector | Input | Tracker | Recall | Precision | IDF1 | MOTA | ID switches | Re-entries keeping ID | Detection time (laptop) |
+| Detector | Input | Tracker | Recall | Precision | IDF1 | MOTA | ID switches | Re-entries keeping ID | Detection time (T4, FP32) |
 |---|---|---|---|---|---|---|---|---|---|
-| YOLO11n | 640 | ByteTrack | 0.538 | 0.779 | 0.508 | 0.380 | 399 | 1 / 9 | 13.6 ms |
+| YOLO11n | 640 | ByteTrack | 0.538 | 0.779 | 0.508 | 0.380 | 399 | 1 / 9 | 12.6 ms |
 | YOLO11n | 640 | + ReID | 0.536 | 0.793 | 0.528 | 0.392 | 308 | 4 / 9 | |
-| YOLO11n | 960 | ByteTrack | 0.632 | 0.842 | 0.596 | 0.507 | 420 | 0 / 9 | 14.9 ms |
+| YOLO11n | 960 | ByteTrack | 0.632 | 0.842 | 0.596 | 0.507 | 420 | 0 / 9 | 16.6 ms |
 | YOLO11n | 960 | + ReID | 0.629 | 0.854 | 0.634 | 0.517 | 319 | 4 / 9 | |
-| YOLO11s | 640 | ByteTrack | 0.641 | 0.840 | 0.579 | 0.512 | 457 | 0 / 9 | 13.6 ms |
+| YOLO11s | 640 | ByteTrack | 0.641 | 0.840 | 0.579 | 0.512 | 457 | 0 / 9 | 17.8 ms |
 | YOLO11s | 640 | + ReID | 0.638 | 0.852 | 0.625 | 0.523 | 334 | 3 / 9 | |
-| YOLO11s | 960 | ByteTrack | 0.728 | 0.825 | 0.648 | 0.569 | 322 | 0 / 9 | not comparable |
+| YOLO11s | 960 | ByteTrack | 0.728 | 0.825 | 0.648 | 0.569 | 322 | 0 / 9 | 24.5 ms |
 | YOLO11s | 960 | + ReID | 0.725 | 0.833 | 0.706 | 0.577 | 179 | 5 / 9 | |
-| YOLO11m | 640 | ByteTrack | 0.681 | 0.873 | 0.651 | 0.579 | 218 | 0 / 9 | 18.2 ms |
+| YOLO11m | 640 | ByteTrack | 0.681 | 0.873 | 0.651 | 0.579 | 218 | 0 / 9 | 24.0 ms |
 | YOLO11m | 640 | + ReID | 0.679 | 0.884 | 0.695 | 0.588 | 133 | 4 / 9 | |
-| YOLO11m | 960 | ByteTrack | 0.743 | 0.865 | 0.694 | 0.624 | 208 | 1 / 10 | not comparable |
+| YOLO11m | 960 | ByteTrack | 0.743 | 0.865 | 0.694 | 0.624 | 208 | 1 / 10 | 36.8 ms |
 | YOLO11m | 960 | + ReID | 0.740 | 0.873 | **0.735** | **0.630** | **119** | 4 / 10 | |
 
-Table 8. Effect of the person detector on CMOT tracking (40 videos, 121 workers). Re-entries count only the events in which the detector sees the worker before and after the absence. Laptop detection times use PyTorch FP32 on the RTX 3050 Ti; the two 960-pixel runs of YOLO11s and YOLO11m ran on a Kaggle T4, two at a time, so their times are not comparable.
+Table 8. Effect of the person detector on CMOT tracking (40 videos, 121 workers). Re-entries count only the events in which the detector sees the worker before and after the absence. Detection time is the mean per frame on one T4 GPU in FP32 (Table 9); tracking with ReID adds 1.4 to 1.9 ms per frame on the laptop CPU.
 
 Four observations follow from Table 8.
 
-(1) Input size is the cheapest lever. At 960 pixels YOLO11n detects 63% of the workers instead of 54% and gains 0.09 to 0.11 IDF1, while its laptop detection time grows only from 13.6 ms to 14.9 ms. It slightly beats YOLO11s at 640 pixels.
+(1) Input size is the cheapest lever. At 960 pixels YOLO11n detects 63% of the workers instead of 54% and gains 0.09 to 0.11 IDF1, while its detection time grows from 12.6 ms to 16.6 ms. It is both more accurate and faster than YOLO11s at 640 pixels (17.8 ms).
 
-(2) Model size and input size add up. YOLO11m at 960 pixels detects 74% of the workers and reaches the best IDF1, 0.735 with ReID, against 0.508 for the original pipeline.
+(2) Model size and input size add up. YOLO11m at 960 pixels detects 74% of the workers and reaches the best IDF1, 0.735 with ReID, against 0.508 for the original pipeline, but it is three times slower than YOLO11n at 640 pixels (36.8 ms against 12.6 ms). YOLO11s at 960 pixels is a good middle point: IDF1 0.706 with ReID at 24.5 ms.
 
 (3) ReID helps more with a better detector. The IDF1 gain from ReID grows from 0.02 with YOLO11n at 640 pixels to 0.04 to 0.06 with the larger detectors, and identity switches fall by 23% to 27% with the small models but by 39% to 45% with YOLO11s at 960 and YOLO11m. Without ReID, the larger detectors almost never keep the ID of a returning worker.
 
 (4) Some re-entries are lost before ReID can act. Even YOLO11m at 960 pixels misses the worker in 6 of the 16 labelled re-entries, so those cases never reach the ReID layer.
 
-The laptop times come from PyTorch FP32 where fixed overhead dominates, which is why YOLO11n and YOLO11s both measure 13.6 ms at 640 pixels. They indicate relative cost only. The configuration for the Jetson target should be chosen from TensorRT FP16 measurements on the device, with YOLO11n at 960 pixels and YOLO11s at 960 pixels as the first candidates.
+Table 9 gives the full latency profile on the T4, in FP32 and in half precision (FP16).
+
+| Detector | Input | FP32 mean | FP32 p50 / p95 | FP32 FPS | FP16 mean | FP16 p50 / p95 | FP16 FPS | Pre-processing | NMS |
+|---|---|---|---|---|---|---|---|---|---|
+| YOLO11n | 640 | 12.6 ms | 12.1 / 16.6 ms | 79 | 13.7 ms | 12.9 / 18.2 ms | 73 | 2.2 ms | 1.3 ms |
+| YOLO11n | 960 | 16.6 ms | 16.5 / 20.5 ms | 60 | 15.3 ms | 14.4 / 19.9 ms | 65 | 3.7 ms | 1.3 ms |
+| YOLO11s | 640 | 17.8 ms | 19.2 / 21.4 ms | 56 | 13.7 ms | 12.9 / 18.1 ms | 73 | 2.1 ms | 1.3 ms |
+| YOLO11s | 960 | 24.5 ms | 24.4 / 34.2 ms | 41 | 15.4 ms | 14.6 / 19.9 ms | 65 | 3.7 ms | 1.3 ms |
+| YOLO11m | 640 | 24.0 ms | 23.0 / 33.9 ms | 42 | 15.8 ms | 15.1 / 20.5 ms | 63 | 2.1 ms | 1.3 ms |
+| YOLO11m | 960 | 36.8 ms | 36.3 / 45.1 ms | 27 | 21.5 ms | 22.0 / 26.3 ms | 47 | 3.7 ms | 1.3 ms |
+
+Table 9. Person detector latency on one Kaggle T4 GPU (PyTorch, batch 1, 3,037 frames per configuration). Times include pre-processing, inference and non-maximum suppression; the last two columns are the FP32 means of those two stages.
+
+Half precision helps the larger models but not the nano model. In FP16 every configuration up to YOLO11s at 960 pixels takes about 10 ms of GPU inference, because launching the network's many small kernels costs more than the arithmetic. YOLO11n at 640 pixels is even slightly slower in FP16 than in FP32. YOLO11m at 960 pixels, in contrast, drops from 36.8 ms to 21.5 ms. With FP16, YOLO11s at 960 pixels runs at 65 FPS for an IDF1 of 0.706, which makes it the strongest candidate when the GPU budget allows it.
+
+These are server GPU figures in PyTorch. The Jetson target has a much smaller GPU and would run TensorRT engines, which remove most of the launch overhead, so the final choice between YOLO11n and YOLO11s at 960 pixels must be made from measurements on the device.
 
 ## 10. Reliability of the CMOT labels
 
@@ -205,7 +222,7 @@ The study has five limitations.
 
 (4) A worker who changes clothes while out of view becomes a new worker.
 
-(5) Timings come from a laptop, and the ReID placement (CPU against GPU) must be measured again on the Jetson target.
+(5) Detector latencies come from a cloud T4 GPU and ReID latencies from a laptop CPU. Both, and the placement of ReID on the CPU, must be measured again on the Jetson target with TensorRT.
 
 ## Appendix A. Evidence index
 
@@ -224,8 +241,9 @@ All files are under [`evidence/`](evidence/). Scripts were run from a scratch fo
 | Table 6, real events | | `results/eval_events.json` | `scripts/eval_events.py` |
 | Table 7, prior without rule (5) | `run_logs/eval_sys2.log`, `run_logs/eval_sys2_detail.log` | `results/eval_sys2.json`, `results/eval_sys2_detail.json` | `scripts/eval_sys2.py`, `scripts/eval_sys2_detail.py` |
 | Table 7, final prior | `run_logs/eval_sys3.log` | `results/eval_sys3_detail.json` | `scripts/eval_sys2_detail.py` |
-| Table 8, detectors on the laptop (n640, s640, m640, n960) | `run_logs/eval_det.log`, `run_logs/eval_det_sm640.log`, `run_logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
-| Table 8, detectors on Kaggle T4 (s960, m960) | `run_logs/eval_det_yolo11s_960.log`, `run_logs/eval_det_yolo11m_960.log`, `run_logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata.json` |
+| Table 8 accuracy, laptop runs (n640, s640, m640, n960) | `run_logs/eval_det.log`, `run_logs/eval_det_sm640.log`, `run_logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
+| Table 8 accuracy, Kaggle runs (s960, m960) | `run_logs/eval_det_yolo11s_960.log`, `run_logs/eval_det_yolo11m_960.log`, `run_logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata_det960.json` |
+| Table 8 detection time and Table 9 | `run_logs/kaggle_cmot-reid-detector-timing.log` | `results/det_timing_t4.json` | `scripts/kaggle/run_det_timing.py`, `scripts/kaggle/kernel-metadata_timing.json` |
 | Section 10, label audit | `run_logs/audit.log` | `results/audit_cmot.json` | `scripts/audit_cmot.py`, `scripts/gaps.py`, `scripts/frag.py` |
 | Section 10, manual review | | `results/review_items.json`, [`cmot_gt_reid_verification.csv`](cmot_gt_reid_verification.csv) | `scripts/review.py`, `scripts/ctx.py`, `scripts/fragviz.py` |
 | Figure 1 | | | `scripts/viz_docs.py` |
@@ -233,7 +251,7 @@ All files are under [`evidence/`](evidence/). Scripts were run from a scratch fo
 
 Table A.1. Evidence for each table and figure.
 
-Two numbers in this report are not backed by a log file. The first is the 52 ms per frame measured on the densest video before the CPU placement and crop cap; that run's output was overwritten by the later run in `run_logs/e2e.txt`. The second is the CPU time of OSNet-AIN and ResNet50, which was printed during development and not saved.
+The `det_ms` fields inside the Table 8 accuracy logs were measured on the laptop or on a shared Kaggle machine and are superseded by Table 9. Two numbers in this report are not backed by a log file. The first is the 52 ms per frame measured on the densest video before the CPU placement and crop cap; that run's output was overwritten by the later run in `run_logs/e2e.txt`. The second is the CPU time of OSNet-AIN and ResNet50, which was printed during development and not saved.
 
 ## Appendix B. Not completed
 
