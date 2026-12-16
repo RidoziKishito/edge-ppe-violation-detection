@@ -213,27 +213,27 @@ All files are under [`evidence/`](evidence/). Scripts were run from a scratch fo
 
 | Item | Raw log | Result file | Script |
 |---|---|---|---|
-| Table 1, latency | `logs/bench.txt`, `logs/prof.txt` | | `scripts/bench_reid.py`, `scripts/prof.py` |
-| Per-video timing and unique IDs, 4 videos | `logs/e2e.txt` | | `scripts/e2e_reid.py` |
-| Table 2, discrimination | `logs/eval.log` | `results/eval_A.json`, `results/eval_all.json` (key `A`) | `scripts/eval_reid_cmot.py` |
+| Table 1, latency | `run_logs/bench.txt`, `run_logs/prof.txt` | | `scripts/bench_reid.py`, `scripts/prof.py` |
+| Per-video timing and unique IDs, 4 videos | `run_logs/e2e.txt` | | `scripts/e2e_reid.py` |
+| Table 2, discrimination | `run_logs/eval.log` | `results/eval_A.json`, `results/eval_all.json` (key `A`) | `scripts/eval_reid_cmot.py` |
 | Table 3, threshold sweep | | `results/sweep.json` | `scripts/sweep.py` |
 | Scoring variants and OSNet x1.0 sweep | | `results/sweep2.json`, `results/sweep2_x1.json` | `scripts/sweep2.py`, `scripts/sweep2_x1.py` |
-| Table 4, full system 0.60 and histogram | `logs/eval.log` | `results/eval_all.json` (keys `B_*`) | `scripts/eval_reid_cmot.py` |
-| Table 4, thresholds 0.75 and 0.80 | `logs/eval_b_thr.log` | `results/eval_b_thr.json` | `scripts/eval_b_thr.py` |
+| Table 4, full system 0.60 and histogram | `run_logs/eval.log` | `results/eval_all.json` (keys `B_*`) | `scripts/eval_reid_cmot.py` |
+| Table 4, thresholds 0.75 and 0.80 | `run_logs/eval_b_thr.log` | `results/eval_b_thr.json` | `scripts/eval_b_thr.py` |
 | Table 5, backbones | | `results/eval_reid_models.json` | `scripts/eval_reid_models.py`, `scripts/reid_models.py` |
 | Table 6, real events | | `results/eval_events.json` | `scripts/eval_events.py` |
-| Table 7, prior without rule (5) | `logs/eval_sys2.log`, `logs/eval_sys2_detail.log` | `results/eval_sys2.json`, `results/eval_sys2_detail.json` | `scripts/eval_sys2.py`, `scripts/eval_sys2_detail.py` |
-| Table 7, final prior | `logs/eval_sys3.log` | `results/eval_sys3_detail.json` | `scripts/eval_sys2_detail.py` |
-| Table 8, detectors on the laptop (n640, s640, m640, n960) | `logs/eval_det.log`, `logs/eval_det_sm640.log`, `logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
-| Table 8, detectors on Kaggle T4 (s960, m960) | `logs/eval_det_yolo11s_960.log`, `logs/eval_det_yolo11m_960.log`, `logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata.json` |
-| Section 10, label audit | `logs/audit.log` | `results/audit_cmot.json` | `scripts/audit_cmot.py`, `scripts/gaps.py`, `scripts/frag.py` |
+| Table 7, prior without rule (5) | `run_logs/eval_sys2.log`, `run_logs/eval_sys2_detail.log` | `results/eval_sys2.json`, `results/eval_sys2_detail.json` | `scripts/eval_sys2.py`, `scripts/eval_sys2_detail.py` |
+| Table 7, final prior | `run_logs/eval_sys3.log` | `results/eval_sys3_detail.json` | `scripts/eval_sys2_detail.py` |
+| Table 8, detectors on the laptop (n640, s640, m640, n960) | `run_logs/eval_det.log`, `run_logs/eval_det_sm640.log`, `run_logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
+| Table 8, detectors on Kaggle T4 (s960, m960) | `run_logs/eval_det_yolo11s_960.log`, `run_logs/eval_det_yolo11m_960.log`, `run_logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata.json` |
+| Section 10, label audit | `run_logs/audit.log` | `results/audit_cmot.json` | `scripts/audit_cmot.py`, `scripts/gaps.py`, `scripts/frag.py` |
 | Section 10, manual review | | `results/review_items.json`, [`cmot_gt_reid_verification.csv`](cmot_gt_reid_verification.csv) | `scripts/review.py`, `scripts/ctx.py`, `scripts/fragviz.py` |
 | Figure 1 | | | `scripts/viz_docs.py` |
 | Audit figures | | `figures/gt_bad.jpg`, `figures/cmot_missing_examples.jpg`, `figures/frag_pairs.jpg`, `figures/ctx.jpg`, `figures/review_0.jpg` to `figures/review_5.jpg` | `scripts/drawgt.py`, `scripts/audit_cmot.py` |
 
 Table A.1. Evidence for each table and figure.
 
-Two numbers in this report are not backed by a log file. The first is the 52 ms per frame measured on the densest video before the CPU placement and crop cap; that run's output was overwritten by the later run in `logs/e2e.txt`. The second is the CPU time of OSNet-AIN and ResNet50, which was printed during development and not saved.
+Two numbers in this report are not backed by a log file. The first is the 52 ms per frame measured on the densest video before the CPU placement and crop cap; that run's output was overwritten by the later run in `run_logs/e2e.txt`. The second is the CPU time of OSNet-AIN and ResNet50, which was printed during development and not saved.
 
 ## Appendix B. Not completed
 

@@ -1,0 +1,8 @@
+embedder: onnx:osnet_x0_25_msmt17.onnx providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+OSNet  default-provider,  1 crops:   6.46 ms
+OSNet  default-provider,  5 crops:  10.40 ms
+OSNet  default-provider, 10 crops:  15.42 ms
+OSNet  CPU-only,          1 crops:   3.39 ms
+OSNet  CPU-only,          5 crops:  15.16 ms
+OSNet  CPU-only,         10 crops:  29.09 ms
+HSV histogram,           5 crops:   0.65 ms

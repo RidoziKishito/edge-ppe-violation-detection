@@ -1,0 +1,12 @@
+0003.mp4   off    frames= 800 unique_ids=  7 detect= 16.51ms track+reid=  0.56ms
+0003.mp4   hist   frames= 800 unique_ids=  5 detect= 12.26ms track+reid=  0.56ms
+0003.mp4   osnet  frames= 800 unique_ids=  5 detect= 15.76ms track+reid=  1.02ms
+0029.mp4   off    frames= 750 unique_ids=  4 detect= 13.44ms track+reid=  0.39ms
+0029.mp4   hist   frames= 750 unique_ids=  3 detect= 13.32ms track+reid=  0.43ms
+0029.mp4   osnet  frames= 750 unique_ids=  2 detect= 14.23ms track+reid=  1.10ms
+0068.mp4   off    frames= 750 unique_ids= 46 detect= 15.88ms track+reid=  1.20ms
+0068.mp4   hist   frames= 750 unique_ids= 33 detect= 20.25ms track+reid=  1.97ms
+0068.mp4   osnet  frames= 750 unique_ids= 24 detect= 15.17ms track+reid=  5.84ms
+0099.mp4   off    frames= 750 unique_ids= 28 detect= 15.23ms track+reid=  0.67ms
+0099.mp4   hist   frames= 750 unique_ids= 18 detect= 15.38ms track+reid=  0.81ms
+0099.mp4   osnet  frames= 750 unique_ids= 17 detect= 16.42ms track+reid=  2.85ms

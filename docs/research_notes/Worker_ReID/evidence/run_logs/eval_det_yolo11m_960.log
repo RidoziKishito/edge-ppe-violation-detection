@@ -1,0 +1,6 @@
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+RESULT yolo11m@960/bytetrack {'idf1': 0.694, 'idp': 0.752, 'idr': 0.645, 'recall': 0.743, 'precision': 0.865, 'mota': 0.624, 'num_switches': 208.0, 'reentry_new_id': 9, 'reentry_not_detected': 6, 'reentry_same_id': 1, 'det_ms': 40.087, 'track_ms': 0.893}
+RESULT yolo11m@960/reid {'idf1': 0.735, 'idp': 0.801, 'idr': 0.679, 'recall': 0.74, 'precision': 0.873, 'mota': 0.63, 'num_switches': 119.0, 'reentry_new_id': 6, 'reentry_not_detected': 6, 'reentry_same_id': 4, 'det_ms': 40.087, 'track_ms': 4.948}
+ALL DONE

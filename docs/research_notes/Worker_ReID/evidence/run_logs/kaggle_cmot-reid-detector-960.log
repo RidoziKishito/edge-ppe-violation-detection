@@ -1,0 +1,50 @@
+[{"stream_name":"stdout","time":12.047403293,"data":"dataset root: /kaggle/input/datasets/quanghuy225/cmot-reid-eval | CMOT entries: ['Source.md', 'annotations', 'videos']\n"}
+,{"stream_name":"stdout","time":12.047689305,"data":"videos ['test', 'train', 'val']\n"}
+,{"stream_name":"stdout","time":12.047921636,"data":"annotations ['CMOT-test', 'CMOT-train', 'CMOT-val', 'seqmaps']\n"}
+,{"stream_name":"stdout","time":14.726327937,"data":"Wed Dec 16 02:20:54 2026       \n"}
+,{"stream_name":"stdout","time":14.726354172,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":14.726359112,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":14.726363232,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":14.726367152,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":14.726370522,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":14.72637395,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":14.726377487,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":14.758223165,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":14.758246162,"data":"| N/A   44C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":14.758249692,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":14.758252112,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":14.758254535,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":14.758256772,"data":"| N/A   44C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":14.758259033,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":14.758261377,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":14.758873374,"data":"\n"}
+,{"stream_name":"stdout","time":14.758884597,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":14.758888839,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":14.758892372,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":14.758895739,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":14.758899195,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":14.760442808,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":14.760454102,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":972.540256019,"data":"yolo11s@960 exit 0 16.0 min\n"}
+,{"stream_name":"stdout","time":972.54045788,"data":"Creating new Ultralytics Settings v0.0.6 file ✅ \n"}
+,{"stream_name":"stdout","time":972.543716861,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":972.54373057,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.\n"}
+,{"stream_name":"stdout","time":972.543736405,"data":"RESULT yolo11s@960/bytetrack {'idf1': 0.648, 'idp': 0.691, 'idr': 0.61, 'recall': 0.728, 'precision': 0.825, 'mota': 0.569, 'num_switches': 322.0, 'reentry_new_id': 9, 'reentry_not_detected': 7, 'det_ms': 20.183, 'track_ms': 0.973}\n"}
+,{"stream_name":"stdout","time":972.543742999,"data":"RESULT yolo11s@960/reid {'idf1': 0.706, 'idp': 0.759, 'idr': 0.661, 'recall': 0.725, 'precision': 0.833, 'mota': 0.577, 'num_switches': 179.0, 'reentry_new_id': 4, 'reentry_not_detected': 7, 'reentry_same_id': 5, 'det_ms': 20.183, 'track_ms': 5.112}\n"}
+,{"stream_name":"stdout","time":972.543747909,"data":"ALL DONE\n"}
+,{"stream_name":"stdout","time":972.543752386,"data":"\n"}
+,{"stream_name":"stdout","time":1544.274112198,"data":"yolo11m@960 exit 0 25.5 min\n"}
+,{"stream_name":"stdout","time":1544.274378863,"data":"Creating new Ultralytics Settings v0.0.6 file ✅ \n"}
+,{"stream_name":"stdout","time":1544.274394771,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":1544.274398456,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.\n"}
+,{"stream_name":"stdout","time":1544.27440155,"data":"RESULT yolo11m@960/bytetrack {'idf1': 0.694, 'idp': 0.752, 'idr': 0.645, 'recall': 0.743, 'precision': 0.865, 'mota': 0.624, 'num_switches': 208.0, 'reentry_new_id': 9, 'reentry_not_detected': 6, 'reentry_same_id': 1, 'det_ms': 40.087, 'track_ms': 0.893}\n"}
+,{"stream_name":"stdout","time":1544.274461694,"data":"RESULT yolo11m@960/reid {'idf1': 0.735, 'idp': 0.801, 'idr': 0.679, 'recall': 0.74, 'precision': 0.873, 'mota': 0.63, 'num_switches': 119.0, 'reentry_new_id': 6, 'reentry_not_detected': 6, 'reentry_same_id': 4, 'det_ms': 40.087, 'track_ms': 4.948}\n"}
+,{"stream_name":"stdout","time":1544.274467362,"data":"ALL DONE\n"}
+,{"stream_name":"stdout","time":1544.274472259,"data":"\n"}
+,{"stream_name":"stderr","time":1546.511288537,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1546.511318844,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1546.7910573,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1546.791082877,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1547.633587092,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1548.673543189,"data":"[NbConvertApp] Writing 284882 bytes to __results__.html\n"}
+]

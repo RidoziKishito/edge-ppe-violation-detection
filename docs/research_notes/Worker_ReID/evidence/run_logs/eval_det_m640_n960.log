@@ -1,0 +1,6 @@
+Skip loading CUDA and cuDNN DLLs since torch is imported.
+RESULT yolo11m@640/bytetrack {'idf1': 0.651, 'idp': 0.743, 'idr': 0.579, 'recall': 0.681, 'precision': 0.873, 'mota': 0.579, 'num_switches': 218.0, 'reentry_new_id': 9, 'reentry_not_detected': 7, 'det_ms': 18.174, 'track_ms': 0.642}
+RESULT yolo11m@640/reid {'idf1': 0.695, 'idp': 0.8, 'idr': 0.615, 'recall': 0.679, 'precision': 0.884, 'mota': 0.588, 'num_switches': 133.0, 'reentry_new_id': 5, 'reentry_same_id': 4, 'reentry_not_detected': 7, 'det_ms': 18.174, 'track_ms': 2.569}
+RESULT yolo11n@960/bytetrack {'idf1': 0.596, 'idp': 0.696, 'idr': 0.522, 'recall': 0.632, 'precision': 0.842, 'mota': 0.507, 'num_switches': 420.0, 'reentry_new_id': 9, 'reentry_not_detected': 7, 'det_ms': 14.91, 'track_ms': 0.532}
+RESULT yolo11n@960/reid {'idf1': 0.634, 'idp': 0.747, 'idr': 0.55, 'recall': 0.629, 'precision': 0.854, 'mota': 0.517, 'num_switches': 319.0, 'reentry_new_id': 5, 'reentry_not_detected': 7, 'reentry_same_id': 4, 'det_ms': 14.91, 'track_ms': 2.021}
+ALL DONE
