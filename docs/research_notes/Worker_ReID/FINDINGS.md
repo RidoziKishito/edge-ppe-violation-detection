@@ -12,7 +12,7 @@ We added a lightweight appearance re-identification (ReID) layer on top of ByteT
 
 (2) The ReID limit comes from the data, not the model size. Four pretrained ReID backbones from 0.2 M to 23.5 M parameters reach the same separation between workers (AUC 0.93). Workers in identical helmets and high-visibility vests look alike to every model.
 
-(3) The person detector is the largest bottleneck. YOLO11n finds only about 54% of the annotated workers. Replacing it with YOLO11s raises IDF1 to 0.579 without ReID and 0.625 with ReID.
+(3) The person detector is the largest bottleneck. YOLO11n at 640 pixels finds only about 54% of the annotated workers. Running the same nano model at 960 pixels raises IDF1 with ReID from 0.528 to 0.634 for about 1.3 ms more per frame, and YOLO11m at 960 pixels reaches 0.735. ReID helps more as the detector improves, cutting identity switches by 23% with YOLO11n and by 43% with YOLO11m.
 
 ## 2. Method
 
@@ -150,18 +150,36 @@ The differences between the prior settings are one to four cases. Because the ru
 
 ## 9. Person detector
 
-The person detector limits tracking more than ReID does. YOLO11n detects 54% of annotated workers, and many CMOT cameras look down from height at small figures. YOLO11s at the same input size detects 64% and raises IDF1 by 0.07 without ReID and by 0.10 with ReID.
+The person detector limits tracking more than ReID does. Many CMOT cameras look down from height at small figures, and YOLO11n at the default 640-pixel input finds only 54% of the annotated workers. We varied two factors: the model size (YOLO11 nano, small and medium, all with COCO weights) and the input size (640 and 960 pixels). Every configuration was scored without and with ReID (threshold 0.75, final prior).
 
-| Detector (input 640) | Tracker | Recall | Precision | IDF1 | MOTA | ID switches | Re-entries keeping ID |
-|---|---|---|---|---|---|---|---|
-| YOLO11n | ByteTrack | 0.538 | 0.779 | 0.508 | 0.380 | 399 | 1 / 9 |
-| YOLO11n | + ReID | 0.536 | 0.793 | 0.528 | 0.392 | 308 | 4 / 9 |
-| YOLO11s | ByteTrack | 0.641 | 0.840 | 0.579 | 0.512 | 457 | 0 / 9 |
-| YOLO11s | + ReID | 0.638 | 0.852 | 0.625 | 0.523 | 334 | 3 / 9 |
+| Detector | Input | Tracker | Recall | Precision | IDF1 | MOTA | ID switches | Re-entries keeping ID | Detection time (laptop) |
+|---|---|---|---|---|---|---|---|---|---|
+| YOLO11n | 640 | ByteTrack | 0.538 | 0.779 | 0.508 | 0.380 | 399 | 1 / 9 | 13.6 ms |
+| YOLO11n | 640 | + ReID | 0.536 | 0.793 | 0.528 | 0.392 | 308 | 4 / 9 | |
+| YOLO11n | 960 | ByteTrack | 0.632 | 0.842 | 0.596 | 0.507 | 420 | 0 / 9 | 14.9 ms |
+| YOLO11n | 960 | + ReID | 0.629 | 0.854 | 0.634 | 0.517 | 319 | 4 / 9 | |
+| YOLO11s | 640 | ByteTrack | 0.641 | 0.840 | 0.579 | 0.512 | 457 | 0 / 9 | 13.6 ms |
+| YOLO11s | 640 | + ReID | 0.638 | 0.852 | 0.625 | 0.523 | 334 | 3 / 9 | |
+| YOLO11s | 960 | ByteTrack | 0.728 | 0.825 | 0.648 | 0.569 | 322 | 0 / 9 | not comparable |
+| YOLO11s | 960 | + ReID | 0.725 | 0.833 | 0.706 | 0.577 | 179 | 5 / 9 | |
+| YOLO11m | 640 | ByteTrack | 0.681 | 0.873 | 0.651 | 0.579 | 218 | 0 / 9 | 18.2 ms |
+| YOLO11m | 640 | + ReID | 0.679 | 0.884 | 0.695 | 0.588 | 133 | 4 / 9 | |
+| YOLO11m | 960 | ByteTrack | 0.743 | 0.865 | 0.694 | 0.624 | 208 | 1 / 10 | not comparable |
+| YOLO11m | 960 | + ReID | 0.740 | 0.873 | **0.735** | **0.630** | **119** | 4 / 10 | |
 
-Table 8. Effect of the person detector on CMOT tracking. ReID uses threshold 0.75 with the final prior.
+Table 8. Effect of the person detector on CMOT tracking (40 videos, 121 workers). Re-entries count only the events in which the detector sees the worker before and after the absence. Laptop detection times use PyTorch FP32 on the RTX 3050 Ti; the two 960-pixel runs of YOLO11s and YOLO11m ran on a Kaggle T4, two at a time, so their times are not comparable.
 
-Identity switches rise with YOLO11s because it tracks more workers, which creates more chances to switch. Detection time was 13.6 ms per frame for both models. That measurement used PyTorch FP32 on the laptop GPU, where fixed overhead dominates, so it does not predict the edge latency. The runs for YOLO11m and for 960-pixel input were interrupted and are not reported.
+Four observations follow from Table 8.
+
+(1) Input size is the cheapest lever. At 960 pixels YOLO11n detects 63% of the workers instead of 54% and gains 0.09 to 0.11 IDF1, while its laptop detection time grows only from 13.6 ms to 14.9 ms. It slightly beats YOLO11s at 640 pixels.
+
+(2) Model size and input size add up. YOLO11m at 960 pixels detects 74% of the workers and reaches the best IDF1, 0.735 with ReID, against 0.508 for the original pipeline.
+
+(3) ReID helps more with a better detector. The IDF1 gain from ReID grows from 0.02 with YOLO11n at 640 pixels to 0.04 to 0.06 with the larger detectors, and identity switches fall by 23% to 27% with the small models but by 39% to 45% with YOLO11s at 960 and YOLO11m. Without ReID, the larger detectors almost never keep the ID of a returning worker.
+
+(4) Some re-entries are lost before ReID can act. Even YOLO11m at 960 pixels misses the worker in 6 of the 16 labelled re-entries, so those cases never reach the ReID layer.
+
+The laptop times come from PyTorch FP32 where fixed overhead dominates, which is why YOLO11n and YOLO11s both measure 13.6 ms at 640 pixels. They indicate relative cost only. The configuration for the Jetson target should be chosen from TensorRT FP16 measurements on the device, with YOLO11n at 960 pixels and YOLO11s at 960 pixels as the first candidates.
 
 ## 10. Reliability of the CMOT labels
 
@@ -206,7 +224,8 @@ All files are under [`evidence/`](evidence/). Scripts were run from a scratch fo
 | Table 6, real events | | `results/eval_events.json` | `scripts/eval_events.py` |
 | Table 7, prior without rule (5) | `logs/eval_sys2.log`, `logs/eval_sys2_detail.log` | `results/eval_sys2.json`, `results/eval_sys2_detail.json` | `scripts/eval_sys2.py`, `scripts/eval_sys2_detail.py` |
 | Table 7, final prior | `logs/eval_sys3.log` | `results/eval_sys3_detail.json` | `scripts/eval_sys2_detail.py` |
-| Table 8, detectors | `logs/eval_det.log`, `logs/eval_det_sm640.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json` | `scripts/eval_det.py` |
+| Table 8, detectors on the laptop (n640, s640, m640, n960) | `logs/eval_det.log`, `logs/eval_det_sm640.log`, `logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
+| Table 8, detectors on Kaggle T4 (s960, m960) | `logs/eval_det_yolo11s_960.log`, `logs/eval_det_yolo11m_960.log`, `logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata.json` |
 | Section 10, label audit | `logs/audit.log` | `results/audit_cmot.json` | `scripts/audit_cmot.py`, `scripts/gaps.py`, `scripts/frag.py` |
 | Section 10, manual review | | `results/review_items.json`, [`cmot_gt_reid_verification.csv`](cmot_gt_reid_verification.csv) | `scripts/review.py`, `scripts/ctx.py`, `scripts/fragviz.py` |
 | Figure 1 | | | `scripts/viz_docs.py` |
@@ -220,6 +239,5 @@ Two numbers in this report are not backed by a log file. The first is the 52 ms 
 
 The following items were not completed.
 
-- The detector runs for YOLO11m at 640 and for all models at 960 were interrupted when the session ended.
 - The full pipeline has not yet been run with the YOLO26n PPE detector on a demo video.
 - There is no independent test set of re-entries. A few recorded clips with workers leaving and returning, labelled by hand, would give the first unbiased re-entry rate.
