@@ -13,7 +13,7 @@ import demo
 class DemoWorkflowTests(unittest.TestCase):
     def test_zone_profile_must_match_video_resolution(self):
         source = Path(
-            "edge-pipeline/media/videos/input/demo_video3.mp4"
+            "edge-pipeline/media/videos/input/Projectv1/demo_video3.mp4"
         ).resolve()
         with tempfile.TemporaryDirectory() as temp_dir:
             profile = Path(temp_dir) / "demo_video3.json"
