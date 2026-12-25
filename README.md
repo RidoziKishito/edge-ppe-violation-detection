@@ -174,7 +174,7 @@ pip install -r dashboard/requirements.txt
 Model weights and input videos are excluded by `.gitignore`. Place the exported ONNX files under `models/` (or override paths with `TRINITY_MODEL` and `TRINITY_PERSON_MODEL`):
 
 - `models/baseline_yolo26n_best.onnx` — YOLO26n `E0 + A1 Sampling` 4-class PPE detector
-- `models/yolo11n.onnx` — YOLO11n COCO person detector (enables Dual-Detector + ByteTrack mode)
+- `models/yolo11n.onnx` — YOLO11n COCO person detector (enables Dual-Detector + ByteTrack mode). Export it with `yolo export model=yolo11n.pt format=onnx` and move the file into `models/`.
 - `models/reid/osnet_x0_25_msmt17.onnx` — OSNet x0.25 person-ReID model (0.2 M params, ~0.9 MB). Keeps the same worker ID when a person leaves and re-enters the frame. Without it the pipeline falls back to a weaker HSV-histogram matcher. To build it, download the [torchreid OSNet x0.25 MSMT17 weights](https://drive.google.com/uc?id=1sSwXSUlj4_tHZequ_iZ8w_Jh0VaRQMqF) and run `python edge-pipeline/tools/export_osnet_onnx.py --weights osnet_x0_25_msmt17.pt`.
 
 Place local `.mp4` videos under `edge-pipeline/media/videos/input/` or upload videos directly through the dashboard (up to 2 GB).
