@@ -106,6 +106,8 @@ Measured locally on `demo_video.mp4` (`3840×2160`, 235 frames) using dual-detec
 ├── edge-pipeline/              # Core edge inference, tracking & rule engine
 │   ├── edge_infer.py           # Main dual/single-detector inference & logging pipeline
 │   ├── person_tracker.py       # Anonymous ByteTrack wrapper with low-conf rescue
+│   ├── person_reid.py          # Long-term appearance ReID: re-uses a worker ID after leaving the frame
+│   ├── tools/export_osnet_onnx.py  # Exports pretrained OSNet ReID weights to ONNX
 │   ├── worker_state.py         # Per-worker PPE state aggregation (WORN/NOT_WORN/UNKNOWN)
 │   ├── rule_engine.py          # Point-in-polygon geofencing, 1-to-1 PPE assignment, risk matrix
 │   ├── pipeline_control.py     # WorkerEventEngine (confirmation, zone debounce, cooldown)
@@ -172,7 +174,8 @@ pip install -r dashboard/requirements.txt
 Model weights and input videos are excluded by `.gitignore`. Place the exported ONNX files under `models/` (or override paths with `TRINITY_MODEL` and `TRINITY_PERSON_MODEL`):
 
 - `models/baseline_yolo26n_best.onnx` — YOLO26n `E0 + A1 Sampling` 4-class PPE detector
-- `models/yolo11n.onnx` — YOLO11n COCO person detector (enables Dual-Detector + ByteTrack mode)
+- `models/yolo11n.onnx` — YOLO11n COCO person detector (enables Dual-Detector + ByteTrack mode). Export it with `yolo export model=yolo11n.pt format=onnx` and move the file into `models/`.
+- `models/reid/osnet_x0_25_msmt17.onnx` — OSNet x0.25 person-ReID model (0.2 M params, ~0.9 MB). Keeps the same worker ID when a person leaves and re-enters the frame. Without it the pipeline falls back to a weaker HSV-histogram matcher. To build it, download the [torchreid OSNet x0.25 MSMT17 weights](https://drive.google.com/uc?id=1sSwXSUlj4_tHZequ_iZ8w_Jh0VaRQMqF) and run `python edge-pipeline/tools/export_osnet_onnx.py --weights osnet_x0_25_msmt17.pt`.
 
 Place local `.mp4` videos under `edge-pipeline/media/videos/input/` or upload videos directly through the dashboard (up to 2 GB).
 
@@ -215,6 +218,10 @@ Key flags:
 - `--alert-cooldown`: Seconds before re-logging an escalation for the same worker/zone transition (default `5.0`).
 - `--render-max-width`: Maximum width of rendered output/preview frames while preserving source resolution for inference & alerts (default `1280`).
 - `--no-debug-video`: Skip writing `output_debug.mp4` to maximize throughput.
+- `--reid-memory`: Seconds an out-of-view worker is remembered for re-identification (default `120`).
+- `--reid-thresh`: Cosine similarity required to re-use an old worker ID (default `0.75` for OSNet, `0.80` for the histogram fallback).
+- `--reid-model` / `--no-reid`: Use a custom ReID ONNX model, or disable ReID and keep plain ByteTrack IDs.
+- `--no-reid-spatial`: Match returning workers by appearance only. By default ReID also uses where/when the worker vanished: physically impossible re-appearances (faster than walking) are rejected, re-appearances near the exit point within 10 s need a lower similarity, and ones elsewhere need a higher similarity.
 
 ### 3. Reproducing Training & Ablation Experiments
 

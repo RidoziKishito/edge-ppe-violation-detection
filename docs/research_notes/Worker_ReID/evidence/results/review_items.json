@@ -1,0 +1,436 @@
+[
+ {
+  "kind": "gap",
+  "seq": "test/0003",
+  "a": 2,
+  "a_frames": [
+   1,
+   181
+  ],
+  "b": 2,
+  "b_frames": [
+   232,
+   800
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0016",
+  "a": 2,
+  "a_frames": [
+   132,
+   342
+  ],
+  "b": 3,
+  "b_frames": [
+   561,
+   750
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 2,
+  "a_frames": [
+   1,
+   8
+  ],
+  "b": 5,
+  "b_frames": [
+   325,
+   459
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 2,
+  "a_frames": [
+   1,
+   8
+  ],
+  "b": 6,
+  "b_frames": [
+   336,
+   427
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 2,
+  "a_frames": [
+   1,
+   8
+  ],
+  "b": 7,
+  "b_frames": [
+   504,
+   528
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 4,
+  "a_frames": [
+   1,
+   92
+  ],
+  "b": 5,
+  "b_frames": [
+   325,
+   459
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 4,
+  "a_frames": [
+   1,
+   92
+  ],
+  "b": 6,
+  "b_frames": [
+   336,
+   427
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 4,
+  "a_frames": [
+   1,
+   92
+  ],
+  "b": 7,
+  "b_frames": [
+   504,
+   528
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 5,
+  "a_frames": [
+   325,
+   459
+  ],
+  "b": 7,
+  "b_frames": [
+   504,
+   528
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0053",
+  "a": 6,
+  "a_frames": [
+   336,
+   427
+  ],
+  "b": 7,
+  "b_frames": [
+   504,
+   528
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0053",
+  "a": 3,
+  "a_frames": [
+   1,
+   148
+  ],
+  "b": 3,
+  "b_frames": [
+   491,
+   528
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0061",
+  "a": 14,
+  "a_frames": [
+   1,
+   262
+  ],
+  "b": 14,
+  "b_frames": [
+   321,
+   708
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0061",
+  "a": 14,
+  "a_frames": [
+   1,
+   367
+  ],
+  "b": 14,
+  "b_frames": [
+   461,
+   708
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0061",
+  "a": 15,
+  "a_frames": [
+   1,
+   103
+  ],
+  "b": 15,
+  "b_frames": [
+   141,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0061",
+  "a": 16,
+  "a_frames": [
+   1,
+   237
+  ],
+  "b": 16,
+  "b_frames": [
+   270,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0061",
+  "a": 18,
+  "a_frames": [
+   273,
+   431
+  ],
+  "b": 18,
+  "b_frames": [
+   543,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0067",
+  "a": 2,
+  "a_frames": [
+   1,
+   525
+  ],
+  "b": 2,
+  "b_frames": [
+   637,
+   800
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0072",
+  "a": 1,
+  "a_frames": [
+   1,
+   307
+  ],
+  "b": 1,
+  "b_frames": [
+   338,
+   750
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "test/0083",
+  "a": 2,
+  "a_frames": [
+   99,
+   163
+  ],
+  "b": 3,
+  "b_frames": [
+   231,
+   337
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0086",
+  "a": 7,
+  "a_frames": [
+   87,
+   413
+  ],
+  "b": 7,
+  "b_frames": [
+   686,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "test/0099",
+  "a": 8,
+  "a_frames": [
+   296,
+   381
+  ],
+  "b": 8,
+  "b_frames": [
+   441,
+   750
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "train/0011",
+  "a": 2,
+  "a_frames": [
+   1,
+   230
+  ],
+  "b": 3,
+  "b_frames": [
+   431,
+   628
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "train/0011",
+  "a": 2,
+  "a_frames": [
+   1,
+   230
+  ],
+  "b": 4,
+  "b_frames": [
+   662,
+   800
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "train/0011",
+  "a": 3,
+  "a_frames": [
+   431,
+   628
+  ],
+  "b": 4,
+  "b_frames": [
+   662,
+   800
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "train/0013",
+  "a": 1,
+  "a_frames": [
+   1,
+   237
+  ],
+  "b": 6,
+  "b_frames": [
+   733,
+   800
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "train/0013",
+  "a": 1,
+  "a_frames": [
+   1,
+   70
+  ],
+  "b": 1,
+  "b_frames": [
+   174,
+   237
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "train/0057",
+  "a": 1,
+  "a_frames": [
+   1,
+   280
+  ],
+  "b": 1,
+  "b_frames": [
+   407,
+   750
+  ]
+ },
+ {
+  "kind": "newid",
+  "seq": "train/0062",
+  "a": 5,
+  "a_frames": [
+   88,
+   215
+  ],
+  "b": 6,
+  "b_frames": [
+   547,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "train/0092",
+  "a": 2,
+  "a_frames": [
+   1,
+   501
+  ],
+  "b": 2,
+  "b_frames": [
+   547,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "train/0092",
+  "a": 2,
+  "a_frames": [
+   1,
+   593
+  ],
+  "b": 2,
+  "b_frames": [
+   648,
+   750
+  ]
+ },
+ {
+  "kind": "gap",
+  "seq": "train/0092",
+  "a": 5,
+  "a_frames": [
+   114,
+   556
+  ],
+  "b": 5,
+  "b_frames": [
+   715,
+   734
+  ]
+ }
+]

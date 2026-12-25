@@ -1,0 +1,43 @@
+done test 0003
+done test 0006
+done test 0014
+done test 0016
+done test 0029
+done test 0042
+done test 0053
+done test 0061
+done test 0067
+done test 0068
+done test 0072
+done test 0076
+done test 0082
+done test 0083
+done test 0086
+done test 0095
+done test 0098
+done test 0099
+done test 0100
+done train 0008
+done train 0009
+done train 0011
+done train 0013
+done train 0015
+done train 0038
+done train 0039
+done train 0040
+done train 0041
+done train 0048
+done train 0054
+done train 0057
+done train 0062
+done train 0063
+done train 0077
+done train 0078
+done train 0080
+done train 0092
+done train 0097
+done val 0004
+done val 0089
+RESULT bytetrack {'idf1': 0.508, 'mota': 0.38, 'num_switches': 399.0, 'false_merge_ids': 2, 'fragmented_people': 51, 'extra_ids_per_person': 112, 'reentry_new_id': 8, 'reentry_not_detected': 7, 'reentry_same_id': 1, 'ms_per_frame': 0.481}
+RESULT osnet0.75 {'idf1': 0.528, 'mota': 0.392, 'num_switches': 308.0, 'false_merge_ids': 6, 'fragmented_people': 39, 'extra_ids_per_person': 85, 'reentry_new_id': 4, 'reentry_same_id': 5, 'reentry_not_detected': 7, 'ms_per_frame': 1.836}
+RESULT osnet0.75+spatial {'idf1': 0.538, 'mota': 0.392, 'num_switches': 297.0, 'false_merge_ids': 8, 'fragmented_people': 38, 'extra_ids_per_person': 77, 'reentry_new_id': 5, 'reentry_same_id': 4, 'reentry_not_detected': 7, 'ms_per_frame': 1.803}

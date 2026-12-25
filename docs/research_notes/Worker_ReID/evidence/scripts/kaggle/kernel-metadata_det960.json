@@ -1,0 +1,14 @@
+{
+  "id": "quanghuy225/cmot-reid-detector-960",
+  "title": "CMOT ReID detector 960",
+  "code_file": "run_det960.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["quanghuy225/cmot-reid-eval"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

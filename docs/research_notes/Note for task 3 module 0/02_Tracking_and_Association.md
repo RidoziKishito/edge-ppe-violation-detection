@@ -11,6 +11,8 @@ PPE detector ----------------> association
 
 The current adapter uses high/low detection thresholds, a track buffer and IoU matching. It does not use ReID and does not identify a real person. The tracker resets when a new run or input source starts.
 
+> **Update 15/12/2026:** an appearance ReID layer (OSNet x0.25 + spatio-temporal prior) now re-links workers who leave and re-enter the frame. It still does not identify a real person, and its memory resets with each run. See [Worker_ReID](../Worker_ReID/README.md).
+
 ## PPE association
 
 For each PPE box:

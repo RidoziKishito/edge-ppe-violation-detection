@@ -1,0 +1,230 @@
+[
+ {
+  "config": "bytetrack",
+  "rep": 0,
+  "active_s": 12.42,
+  "active_fps": 18.84,
+  "total_s": 16.6,
+  "startup_s": 4.2,
+  "ticks": 79,
+  "track_mean_ms": 1.03,
+  "track_p95_ms": 1.6,
+  "track_max_ms": 6.56,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "WARNING": 2,
+   "CRITICAL": 5
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid",
+  "rep": 0,
+  "active_s": 15.94,
+  "active_fps": 14.68,
+  "total_s": 17.0,
+  "startup_s": 1.1,
+  "ticks": 79,
+  "track_mean_ms": 8.72,
+  "track_p95_ms": 21.65,
+  "track_max_ms": 38.93,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "bytetrack_nodebug",
+  "rep": 0,
+  "active_s": 10.39,
+  "active_fps": 22.52,
+  "total_s": 11.4,
+  "startup_s": 1.0,
+  "ticks": 79,
+  "track_mean_ms": 0.86,
+  "track_p95_ms": 1.01,
+  "track_max_ms": 1.56,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid_nodebug",
+  "rep": 0,
+  "active_s": 11.94,
+  "active_fps": 19.6,
+  "total_s": 12.8,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 8.2,
+  "track_p95_ms": 19.34,
+  "track_max_ms": 22.9,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "bytetrack",
+  "rep": 1,
+  "active_s": 14.73,
+  "active_fps": 15.88,
+  "total_s": 15.5,
+  "startup_s": 0.8,
+  "ticks": 79,
+  "track_mean_ms": 0.89,
+  "track_p95_ms": 1.13,
+  "track_max_ms": 1.7,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid",
+  "rep": 1,
+  "active_s": 15.41,
+  "active_fps": 15.19,
+  "total_s": 16.3,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 8.07,
+  "track_p95_ms": 20.81,
+  "track_max_ms": 21.67,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "bytetrack_nodebug",
+  "rep": 1,
+  "active_s": 10.8,
+  "active_fps": 21.67,
+  "total_s": 11.7,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 0.85,
+  "track_p95_ms": 1.03,
+  "track_max_ms": 1.13,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid_nodebug",
+  "rep": 1,
+  "active_s": 11.69,
+  "active_fps": 20.02,
+  "total_s": 12.6,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 8.07,
+  "track_p95_ms": 20.26,
+  "track_max_ms": 23.19,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "bytetrack",
+  "rep": 2,
+  "active_s": 14.31,
+  "active_fps": 16.35,
+  "total_s": 15.2,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 0.86,
+  "track_p95_ms": 1.05,
+  "track_max_ms": 1.37,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid",
+  "rep": 2,
+  "active_s": 15.11,
+  "active_fps": 15.49,
+  "total_s": 16.1,
+  "startup_s": 1.0,
+  "ticks": 79,
+  "track_mean_ms": 8.03,
+  "track_p95_ms": 19.29,
+  "track_max_ms": 24.53,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "bytetrack_nodebug",
+  "rep": 2,
+  "active_s": 10.77,
+  "active_fps": 21.74,
+  "total_s": 11.7,
+  "startup_s": 0.9,
+  "ticks": 79,
+  "track_mean_ms": 0.86,
+  "track_p95_ms": 1.02,
+  "track_max_ms": 1.05,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ },
+ {
+  "config": "reid_nodebug",
+  "rep": 2,
+  "active_s": 12.44,
+  "active_fps": 18.81,
+  "total_s": 13.4,
+  "startup_s": 1.0,
+  "ticks": 79,
+  "track_mean_ms": 8.15,
+  "track_p95_ms": 19.56,
+  "track_max_ms": 20.91,
+  "events": 14,
+  "start_alerts": 7,
+  "levels": {
+   "CRITICAL": 5,
+   "WARNING": 2
+  },
+  "event_track_ids": 5
+ }
+]

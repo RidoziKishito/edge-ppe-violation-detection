@@ -50,10 +50,12 @@ These are implementation defaults, not yet claimed as the best settings for ever
 3. The Person inference confidence is allowed to reach the tracker low threshold so ByteTrack can use its second association pass.
 4. Tracker state is reset for each new run, so IDs are local to that run.
 5. No ReID model is added, preserving the lightweight Edge-AI scope.
+   *Update 15/12/2026:* superseded. A 0.2 M-parameter OSNet ReID layer now runs on top of ByteTrack; see [Worker_ReID](../Worker_ReID/README.md).
 
 ## Expected behaviour
 
 - A short confidence drop does not immediately create a new ID if ByteTrack can match the weaker Person box to an existing track.
 - A temporarily missing worker enters the lost state but is not immediately treated as a completed track.
 - A worker missing longer than the buffer is removed; a later reappearance may receive a new ID.
+  *Update 15/12/2026:* with ReID enabled (default), a reappearance is matched by appearance and position and can keep the previous ID (`--no-reid` restores the behaviour above).
 

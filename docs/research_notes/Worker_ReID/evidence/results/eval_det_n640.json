@@ -1,0 +1,30 @@
+{
+ "yolo11n@640/bytetrack": {
+  "idf1": 0.5083924496992325,
+  "idp": 0.622399642450837,
+  "idr": 0.4296854181568281,
+  "recall": 0.5380289196504958,
+  "precision": 0.7793352836014952,
+  "mota": 0.38009284582263925,
+  "num_switches": 399.0,
+  "reentry_new_id": 8,
+  "reentry_not_detected": 7,
+  "reentry_same_id": 1,
+  "det_ms": 13.581760837524842,
+  "track_ms": 0.5490217605833784
+ },
+ "yolo11n@640/reid": {
+  "idf1": 0.527802885742024,
+  "idp": 0.6544216839964303,
+  "idr": 0.4422378367764828,
+  "recall": 0.5359251623399391,
+  "precision": 0.793059792873005,
+  "mota": 0.39176168637186015,
+  "num_switches": 308.0,
+  "reentry_new_id": 5,
+  "reentry_same_id": 4,
+  "reentry_not_detected": 7,
+  "det_ms": 13.581760837524842,
+  "track_ms": 1.964902542846502
+ }
+}

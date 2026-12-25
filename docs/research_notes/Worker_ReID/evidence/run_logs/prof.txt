@@ -1,0 +1,4 @@
+exhaustive(default) first-call ms per batch 1..12: [378, 155, 157, 150, 165, 157, 168, 156, 160, 169, 184, 203]
+exhaustive(default) steady ms     per batch 1..12: [12.9, 13.9, 13.5, 14.1, 13.7, 14.0, 14.5, 14.6, 14.8, 15.8, 16.5, 15.5]
+heuristic first-call ms per batch 1..12: [176, 163, 162, 159, 161, 161, 162, 165, 163, 162, 167, 165]
+heuristic steady ms     per batch 1..12: [13.2, 13.1, 13.0, 13.7, 13.7, 14.0, 14.2, 14.5, 15.0, 15.1, 15.5, 15.5]

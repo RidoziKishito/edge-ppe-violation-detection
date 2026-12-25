@@ -22,7 +22,13 @@ class TrackingResult:
 
 
 class PersonTracker:
-    """Keep temporary worker IDs without tracking PPE boxes or using ReID."""
+    """Track Person boxes with ByteTrack, optionally re-identifying returning workers.
+
+    Without ``identity_manager`` IDs are ByteTrack's local IDs and a worker who
+    leaves longer than ``track_buffer`` gets a new ID when coming back. With an
+    ``IdentityManager`` (see person_reid.py) new local tracks are matched by
+    appearance against workers seen earlier in the run and reuse their ID.
+    """
 
     def __init__(
         self,
@@ -31,6 +37,7 @@ class PersonTracker:
         new_track_thresh=DEFAULT_NEW_TRACK_THRESH,
         track_buffer=DEFAULT_TRACK_BUFFER,
         match_thresh=0.8,
+        identity_manager=None,
     ):
         try:
             from ultralytics.engine.results import Boxes
@@ -58,6 +65,7 @@ class PersonTracker:
         self._boxes_type = Boxes
         self._tracker = BYTETracker(args=args)
         self._reported_removed_ids: set[int] = set()
+        self.identity_manager = identity_manager
 
     def update(self, persons, frame) -> TrackingResult:
         """Update ByteTrack once per inference frame and return confirmed tracks."""
@@ -94,6 +102,14 @@ class PersonTracker:
             )
 
         lost_ids = {int(track.track_id) for track in self._tracker.lost_stracks}
+        if self.identity_manager is not None:
+            # Lifecycle now follows the stable worker ID: a worker out of view
+            # is "lost" until the appearance memory forgets them ("removed").
+            active, hidden_ids, expired_ids = self.identity_manager.update(
+                active, lost_ids, frame
+            )
+            return TrackingResult(active, hidden_ids, expired_ids)
+
         all_removed_ids = {
             int(track.track_id) for track in self._tracker.removed_stracks
         }
@@ -104,3 +120,5 @@ class PersonTracker:
     def reset(self):
         self._tracker.reset()
         self._reported_removed_ids.clear()
+        if self.identity_manager is not None:
+            self.identity_manager.reset()

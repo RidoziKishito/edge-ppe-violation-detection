@@ -1,0 +1,3 @@
+Skip loading CUDA and cuDNN DLLs since torch is imported.
+RESULT yolo11n@640/bytetrack {'idf1': 0.508, 'idp': 0.622, 'idr': 0.43, 'recall': 0.538, 'precision': 0.779, 'mota': 0.38, 'num_switches': 399.0, 'reentry_new_id': 8, 'reentry_not_detected': 7, 'reentry_same_id': 1, 'det_ms': 13.582, 'track_ms': 0.549}
+RESULT yolo11n@640/reid {'idf1': 0.528, 'idp': 0.654, 'idr': 0.442, 'recall': 0.536, 'precision': 0.793, 'mota': 0.392, 'num_switches': 308.0, 'reentry_new_id': 5, 'reentry_same_id': 4, 'reentry_not_detected': 7, 'det_ms': 13.582, 'track_ms': 1.965}

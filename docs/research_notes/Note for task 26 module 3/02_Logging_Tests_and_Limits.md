@@ -32,7 +32,7 @@ This allows the dashboard to display the latest run while keeping worker-level e
 
 ## Current limits that are not hidden by the Done status
 
-- The system does not claim long-term identity after ByteTrack removes a track.
+- The system does not claim long-term identity after ByteTrack removes a track. *(Update 15/12/2026: ReID now keeps the worker for up to 120 s out of view, so an event of a worker who returns continues instead of being duplicated; identity is still run-scoped and anonymous. See [Worker_ReID](../Worker_ReID/README.md).)*
 - Missing PPE evidence is `UNKNOWN`; current code does not infer true body-part visibility.
 - Association still depends on box geometry and detector quality.
 - Event correctness under dense occlusion must be measured on representative videos.

@@ -16,6 +16,7 @@
 ## Không còn nằm trong scope
 
 - Pose estimation, keypoint, Hungarian matching và ReID.
+  - *Cập nhật 15/12/2026:* ReID ngoại hình (OSNet x0.25) đã được bổ sung sau, xem [Worker_ReID](../Worker_ReID/README.md).
 - Visibility/occlusion model hoặc suy luận theo vùng đầu, tay, chân.
 - SAHI và person-crop ở runtime khi chưa có kết quả accuracy-latency đủ tốt.
 - Pipeline riêng cho low-light, mưa, deblur hoặc super-resolution.

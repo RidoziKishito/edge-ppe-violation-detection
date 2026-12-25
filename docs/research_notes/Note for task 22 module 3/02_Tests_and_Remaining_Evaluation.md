@@ -14,7 +14,7 @@ Tests are in [test_person_tracker.py](../../../edge-pipeline/tests/test_person_t
 
 ## Confirmed limitations
 
-- ByteTrack does not remember a person's identity after a long disappearance.
+- ByteTrack does not remember a person's identity after a long disappearance. *(Update 15/12/2026: addressed by the ReID layer; on CMOT, re-entries keeping their ID went from 1/9 to 5/9 and ID switches from 399 to 308. See [Worker_ReID](../Worker_ReID/README.md).)*
 - It can still switch IDs during severe occlusion, missed Person detection or abrupt motion.
 - `track_buffer=60` means tracker updates, not necessarily 60 original video frames when frame skipping is enabled.
 - Unit tests verify software behaviour but do not replace a video benchmark.
