@@ -1,13 +1,14 @@
-python ..\demo.py --source demo_video3.mp4
+python ..\demo.py --source Projectv1\demo_video3.mp4
 
 # Explicit performance and deduplication settings:
-python ..\demo.py --source demo_video3.mp4 --inference-interval 3 --alert-cooldown 5 --live-preview-fps 20
+python ..\demo.py --source Projectv1\demo_video3.mp4 --inference-interval 3 --alert-cooldown 5 --live-preview-fps 20
 
 # Force zone editing:
-python ..\demo.py --source demo_video3.mp4 --configure-zones
+python ..\demo.py --source Projectv1\demo_video3.mp4 --configure-zones
 
 # Fast headless test after zones have been configured:
-python ..\demo.py --source demo_video3.mp4 --headless --max-frames 300
+python ..\demo.py --source Projectv1\demo_video3.mp4 --headless --max-frames 300
 
 # Add new videos to:
-# media\videos\input\
+# media\videos\input\  (run with --source new_video.mp4)
+# or a subfolder such as media\videos\input\Projectv1\  (run with --source Projectv1\new_video.mp4)

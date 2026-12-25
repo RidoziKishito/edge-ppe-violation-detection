@@ -4,15 +4,19 @@ Run commands from the project root.
 
 Demo media is organized under:
 
-  edge-pipeline/media/videos/input/       source demo videos
+  edge-pipeline/media/videos/input/       source videos
+    Projectv1/                            project demo videos (demo_video*.mp4)
+    CMOT/                                 CMOT benchmark clips (tracking tests)
   edge-pipeline/media/videos/processed/   previous annotated outputs
   edge-pipeline/media/images/previews/    saved preview images
 
-Bare video filenames are resolved automatically from the input folder.
+--source accepts a full path, or a path relative to the input folder.
+Only files placed directly in the input folder can be given by bare name;
+videos in a subfolder need the subfolder, for example Projectv1/demo_video3.mp4.
 
 1. FIRST RUN FOR A VIDEO
 
-  python demo.py --source demo_video3.mp4
+  python demo.py --source Projectv1/demo_video3.mp4
 
 If the video has no saved zone profile, the launcher extracts a temporary
 preview frame and opens the zone editor. Draw the zones and click Save.
@@ -27,9 +31,14 @@ The launcher then:
 - opens http://127.0.0.1:5000
 - runs the inference pipeline
 
+Worker ReID is on by default: a worker who leaves the view and comes back
+keeps the same ID for up to 120 seconds. It uses
+models/reid/osnet_x0_25_msmt17.onnx when present (see README) and falls
+back to a colour-histogram matcher otherwise.
+
 2. LATER RUNS
 
-  python demo.py --source demo_video3.mp4
+  python demo.py --source Projectv1/demo_video3.mp4
 
 The saved zone profile is reused automatically. The dashboard can remain
 running between demos and will switch to the newly active run.
@@ -42,13 +51,13 @@ live_frame.jpg still saved in the run folder as the completed-run fallback.
 
 3. CHANGE ZONES
 
-  python demo.py --source demo_video3.mp4 --configure-zones
+  python demo.py --source Projectv1/demo_video3.mp4 --configure-zones
 
 4. QUICK HEADLESS TEST
 
 First configure zones once, then run:
 
-  python demo.py --source demo_video3.mp4 --headless --max-frames 300
+  python demo.py --source Projectv1/demo_video3.mp4 --headless --max-frames 300
 
 Useful options:
 - --camera-id CAM-01
@@ -69,3 +78,7 @@ Each run folder contains:
 To add a new demo, place it in edge-pipeline/media/videos/input/ and run:
 
   python demo.py --source new_video.mp4
+
+or place it in a subfolder such as Projectv1/ and run:
+
+  python demo.py --source Projectv1/new_video.mp4
