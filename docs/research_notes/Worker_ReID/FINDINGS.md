@@ -244,6 +244,7 @@ All files are under [`evidence/`](evidence/). Scripts were run from a scratch fo
 | Table 8 accuracy, laptop runs (n640, s640, m640, n960) | `run_logs/eval_det.log`, `run_logs/eval_det_sm640.log`, `run_logs/eval_det_m640_n960.log` | `results/eval_det_n640.json`, `results/eval_det_sm640.json`, `results/eval_det_m640_n960.json` | `scripts/eval_det.py` |
 | Table 8 accuracy, Kaggle runs (s960, m960) | `run_logs/eval_det_yolo11s_960.log`, `run_logs/eval_det_yolo11m_960.log`, `run_logs/kaggle_cmot-reid-detector-960.log` | `results/eval_det_yolo11s_960.json`, `results/eval_det_yolo11m_960.json` | `scripts/eval_det.py`, `scripts/kaggle/run_det960.py`, `scripts/kaggle/kernel-metadata_det960.json` |
 | Table 8 detection time and Table 9 | `run_logs/kaggle_cmot-reid-detector-timing.log` | `results/det_timing_t4.json` | `scripts/kaggle/run_det_timing.py`, `scripts/kaggle/kernel-metadata_timing.json` |
+| End-to-end 4K demo pipeline with and without ReID (3 runs each, with and without debug video) | `run_logs/bench_4k_reid.log` | `results/bench_4k_reid.json` | `scripts/bench_4k_reid.py` |
 | Section 10, label audit | `run_logs/audit.log` | `results/audit_cmot.json` | `scripts/audit_cmot.py`, `scripts/gaps.py`, `scripts/frag.py` |
 | Section 10, manual review | | `results/review_items.json`, [`cmot_gt_reid_verification.csv`](cmot_gt_reid_verification.csv) | `scripts/review.py`, `scripts/ctx.py`, `scripts/fragviz.py` |
 | Figure 1 | | | `scripts/viz_docs.py` |
